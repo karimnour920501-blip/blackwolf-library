@@ -1294,7 +1294,7 @@
         'wireshark': { title: 'Wireshark', category: 'الأمن السيبراني', level: 'تحليل الشبكات', analogy: 'عدسة تراقب حركة البيانات داخل الشبكة.', why: 'يكشف الأعطال والسلوك المريب.', example: 'تحليل حزم الاتصال في مختبر تعليمي.', next: 'يثبت فهمك للشبكات.', code: '' },
         'burpsuite': { title: 'Burp Suite', category: 'الأمن السيبراني', level: 'أمن الويب', analogy: 'نقطة تفتيش بين المتصفح والموقع.', why: 'أداة لتحليل تطبيقات الويب واكتشاف ثغراتها في بيئات مصرح بها؛ إصلاح الثغرات يتطلب تعديلات مستقلة.', example: 'فحص نموذج دخول في بيئة تدريب.', next: 'مرتبطة بـ SQLi و XSS.', code: '' },
         'sqli': { title: 'SQL Injection', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'عبارة خادعة تخدع قاعدة البيانات غير المحمية.', why: 'فهمها يحمي كودك من الاختراق.', example: 'الوقاية عبر Parameterized Queries.', next: 'تعلّمها دائماً بمنظور دفاعي.', code: '' },
-        'xss': { title: 'XSS', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'حقن نص يتصرف ككود في متصفح الزوار.', why: 'من أشهر ثغرات الويب غير المعقم.', example: 'الوقاية عبر ترميز المخرجات حسب السياق، واستخدام واجهات DOM آمنة مثل textContent، وتعقيم HTML عند الحاجة.', next: 'ادرسها مع Burp Suite.', code: '' },
+        'xss': { title: 'XSS', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'حقن نص يتصرف ككود في متصفح الزوار.', why: 'تحدث عند تفسير بيانات غير موثوقة على أنها تعليمات قابلة للتنفيذ في المتصفح.', example: 'الوقاية عبر ترميز المخرجات حسب السياق، واستخدام واجهات DOM آمنة مثل textContent، وتعقيم HTML عند الحاجة.', next: 'ادرسها مع Burp Suite.', code: '' },
         'mitm': { title: 'MITM', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'شخص يتوسط رسالة ويقرأها أو يعدلها.', why: 'يوضح أهمية HTTPS والتشفير.', example: 'تفعيل الشهادات الرقمية والتشفير القوي.', next: 'راجع أساسيات الشبكات والتشفير.', code: '' }
       };
 
@@ -1358,13 +1358,13 @@
         { id: 'software-co', title: 'شركات البرمجيات', short: 'فريق هندسي وخبرة قوية', summary: 'العمل ضمن فرق منظمة على أنظمة كبيرة ومعايير جودة احترافية.', tracks: ['أساسيات البرمجة', 'Git & GitHub', 'DSA', 'التخصص'], tips: ['Git و DSA يصنعان الفارق في المقابلة.', 'أتقن تخصصاً واحداً بعمق.'] },
         { id: 'marketing-co', title: 'شركات التسويق', short: 'صفحات هبوط + تحليل بيانات', summary: 'بناء واجهات سريعة جذابة وتحليل أداء الحملات الإعلانية.', tracks: ['HTML/CSS/JS', 'Tailwind/Bootstrap', 'Python Data Viz'], tips: ['سرعة الصفحة وتجاوب الموبايل أولوية.', 'عرض النتائج برسوم بيانية واضحة ميزة قوية.'] },
         { id: 'startups', title: 'الشركات الناشئة (Startups)', short: 'نمو سريع وإبداع', summary: 'المشاركة في بناء منتجات جديدة من البداية بسرعة ومرونة.', tracks: ['React + Node/Django', 'Flutter + Firebase', 'AI & Data'], tips: ['إنجاز مشروع شغال أهم من كثرة الشهادات.'] },
-        { id: 'egypt-gulf', title: 'فرص مصر ودول الخليج', short: 'سوق نشط عن بُعد وحضوري', summary: 'طلب مستمر على مطوري الويب والموبايل والبيانات والأمن السيبراني.', tracks: ['كل مسارات المكتبة + معرض أعمال'], tips: ['اربط سيرتك الذاتية بروابط حقيقية على GitHub.'] }
+        { id: 'egypt-gulf', title: 'فرص مصر ودول الخليج', short: 'مسارات عمل عن بُعد وحضوري', summary: 'مجالات مهنية محتملة؛ تحقق من الوظائف المتاحة ومتطلباتها في بلدك.', tracks: ['كل مسارات المكتبة + معرض أعمال'], tips: ['اربط سيرتك الذاتية بروابط حقيقية على GitHub.'] }
       ];
 
       const QUIZ_QUESTIONS = [
         { q: '1. أي شيء يشدّك أكثر في مشروعك الأول؟', options: [ { label: 'موقع أو متجر أنيق يتفاعل معه الناس فوراً', score: { web: 3 } }, { label: 'تطبيق على Android و iPhone', score: { mobile: 3 } }, { label: 'ذكاء اصطناعي وتحليل بيانات وتوقعات', score: { ai: 3 } }, { label: 'حماية الشبكات والمواقع من الاختراق', score: { cyber: 3 } } ] },
         { q: '2. ما مستواك الحالي؟', options: [ { label: 'صفر تماماً', score: { beginnerBoost: 2 } }, { label: 'أعرف قليلاً وأتشتّت بين الكورسات', score: { beginnerBoost: 1 } }, { label: 'جاهز لاختيار تخصص واضح', score: { proBoost: 1 } } ] },
-        { q: '3. ما هدفك القادم؟', options: [ { label: 'العمل الحر (Freelancing)', score: { web: 2, mobile: 2 } }, { label: 'وظيفة في شركة أو Startup', score: { web: 1, mobile: 1, ai: 1, cyber: 1 } }, { label: 'مجال عالي النمو مستقبلاً', score: { ai: 2, cyber: 2 } } ] }
+        { q: '3. ما هدفك القادم؟', options: [ { label: 'العمل الحر (Freelancing)', score: { web: 2, mobile: 2 } }, { label: 'وظيفة في شركة أو Startup', score: { web: 1, mobile: 1, ai: 1, cyber: 1 } }, { label: 'التخصص في البيانات أو الأمن', score: { ai: 2, cyber: 2 } } ] }
       ];
 
       const QUIZ_RECS = {
@@ -1377,7 +1377,7 @@
       const STORAGE_KEY = 'bw_library_plan_v1';
       const THEME_KEY = 'bw_library_theme_v1';
       let planItems = loadJson(STORAGE_KEY, null);
-      if (planItems === null) planItems = loadJson('bw_school_unified_v3_2', []);
+      if (planItems === null) planItems = []; // Keep independent project storage isolated.
       if (!Array.isArray(planItems)) planItems = [];
       const seenPlanIds = new Set();
       planItems = planItems.filter(item => item && typeof item.id === 'string' && Object.prototype.hasOwnProperty.call(GLOSSARY,item.id) && !seenPlanIds.has(item.id) && seenPlanIds.add(item.id)).map(item => ({id:item.id,title:GLOSSARY[item.id].title,category:GLOSSARY[item.id].category,done:item.done === true}));
@@ -1639,7 +1639,7 @@
         `).join('');
         const cur = CAREERS.find((c) => c.id === activeCareerId) || CAREERS[0];
         detail.innerHTML = `
-          <div><span class="pill-soft" style="margin-bottom:0.4rem; display:inline-block;">فرصة عمل</span><h3>${escapeHtml(cur.title)}</h3></div>
+          <div><span class="pill-soft" style="margin-bottom:0.4rem; display:inline-block;">مسار مهني محتمل</span><h3>${escapeHtml(cur.title)}</h3></div>
           <p>${escapeHtml(cur.summary)}</p>
           <div class="chip-list">${cur.tracks.map((tr) => `<span class="meta-chip" style="background:var(--surface); border:1px solid var(--border);">${escapeHtml(tr)}</span>`).join('')}</div>
           <ul class="career-bullets">${cur.tips.map((tip) => `<li><span style="color:var(--accent); font-weight:800;">✓</span><span>${escapeHtml(tip)}</span></li>`).join('')}</ul>
