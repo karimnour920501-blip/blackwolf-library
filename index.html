@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مكتبة البرمجة الشاملة | كريم نور · BLACK-K92N.WOLF</title>
+  <meta name="description" content="مكتبة البرمجة الشاملة من الصفر حتى الاحتراف بدون إنترنت — إعداد المهندس كريم نور (Karim Nour) خريج Lexicon Linköping C#/.NET" />
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-soft: #f0f4f8;
+      --surface-tint: #ecfdf8;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --muted: #526277;
+      --border: #dfe6ef;
+      --border-strong: #c8d4e3;
+      --accent: #0f766e;
+      --accent-hover: #0d5f59;
+      --accent-soft: #ccfbf1;
+      --accent-ink: #115e59;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --emerald: #047857;
+      --emerald-soft: #d1fae5;
+      --rose: #be123c;
+      --rose-soft: #ffe4e6;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+      --violet: #6d28d9;
+      --violet-soft: #ede9fe;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 22px 54px rgba(15, 23, 42, 0.16);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-sans: "Cairo", "Tajawal", "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #070d18;
+      --surface: #0f172a;
+      --surface-soft: #172236;
+      --surface-tint: #0d2b2b;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --muted: #94a3b8;
+      --border: #23324a;
+      --border-strong: #334866;
+      --accent: #14b8a6;
+      --accent-hover: #2dd4bf;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --accent-ink: #5eead4;
+      --gold: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.18);
+      --emerald: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.16);
+      --blue: #60a5fa;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.38);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(circle at 12% 4%, rgba(20, 184, 166, 0.08), transparent 34%),
+        radial-gradient(circle at 88% 8%, rgba(217, 119, 6, 0.06), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    main, section, .topbar, .footer { max-width: 100%; overflow-x: clip; }
+    .container > *, .hero-grid > *, .tracks-grid > *, .py-grid > *, .tools-grid > *, .contact-grid > *, .stage-body > *, .career-panel > *, .quiz-grid > *, .trust-card > *, .diploma-meta-grid > * { min-width: 0; max-width: 100%; }
+
+    button, input { font-family: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1200px, calc(100% - 2rem)); margin-inline: auto; }
+    .ltr { direction: ltr; unicode-bidi: isolate; font-family: var(--font-mono); }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 68px;
+      padding-block: 0.45rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      line-height: 1.2;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links a {
+      padding: 0.42rem 0.72rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-links a:hover { background: var(--surface); color: var(--accent); }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .icon-btn:hover { border-color: var(--accent); background: var(--surface-tint); }
+
+    .plan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      padding: 0.44rem 0.84rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .plan-btn:hover { border-color: var(--accent); background: var(--surface-tint); }
+
+    .plan-badge {
+      min-width: 21px;
+      height: 21px;
+      padding-inline: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #041313;
+      font-size: 0.74rem;
+      font-weight: 900;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    html:not(.dark) .plan-badge { color: #fff; }
+
+    .menu-toggle { display: none; }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.7rem 1rem 1rem;
+    }
+
+    .mobile-menu.open { display: flex; flex-direction: column; gap: 0.3rem; }
+    .mobile-menu a { padding: 0.6rem 0.8rem; border-radius: 10px; font-weight: 700; color: var(--text-secondary); }
+    .mobile-menu a:hover { background: var(--surface-soft); color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(15, 118, 110, 0.22); }
+    html.dark .btn-primary { color: #05201e; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-whatsapp { background: #059669; color: #fff; }
+    .btn-whatsapp:hover { background: #047857; }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent-ink); background: var(--surface-tint); }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border-color: var(--border); }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--text); }
+
+    /* Hero */
+    .hero { padding-block: 2.9rem 2.2rem; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2.1rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 0.32rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 0.95rem;
+      border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent);
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.3vw, 2.75rem);
+      line-height: 1.3;
+      font-weight: 900;
+      margin-bottom: 0.95rem;
+    }
+
+    .hero h1 .accent-word { color: var(--accent); }
+
+    .hero-desc {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-promise {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-inline-start: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.45rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.45rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .metric strong { display: block; font-size: 1.18rem; font-weight: 900; line-height: 1.2; }
+    .metric span { font-size: 0.76rem; color: var(--muted); font-weight: 700; }
+
+    /* Compass Card */
+    .compass-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .compass-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pill-soft {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .mini-journey { display: flex; flex-direction: column; gap: 0.6rem; }
+    .mini-step {
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: center;
+      gap: 0.7rem;
+      width: 100%;
+      text-align: right;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 0.7rem 0.8rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mini-step:hover, .mini-step.active { border-color: var(--accent); background: var(--surface-tint); }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 0.88rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .mini-step.active .step-num { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html.dark .mini-step.active .step-num { color: #05201e; }
+    .mini-step-title { font-size: 0.92rem; font-weight: 800; display: block; line-height: 1.25; }
+    .mini-step-sub { font-size: 0.77rem; color: var(--muted); display: block; }
+    .compass-explain {
+      margin-top: 0.9rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    .section { padding-block: 2.5rem; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.3rem;
+    }
+
+    .section-kicker { font-size: 0.78rem; font-weight: 800; color: var(--accent); margin-bottom: 0.2rem; display: block; }
+    .section-title { font-size: clamp(1.36rem, 2.3vw, 1.9rem); font-weight: 900; line-height: 1.3; }
+    .section-sub { font-size: 0.94rem; color: var(--muted); max-width: 62ch; margin-top: 0.2rem; }
+
+    /* Roadmap */
+    .roadmap-shell {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stage-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin-bottom: 1.15rem; }
+    .stage-tab {
+      text-align: right;
+      padding: 0.82rem 0.92rem;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .stage-tab:hover { border-color: var(--border-strong); background: var(--surface-soft); }
+    .stage-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    html.dark .stage-tab.active { color: #05201e; }
+    .stage-tab-kicker { font-size: 0.72rem; font-weight: 700; opacity: 0.85; display: block; }
+    .stage-tab-title { font-size: 0.94rem; font-weight: 800; display: block; margin-top: 0.12rem; }
+
+    .stage-body { display: grid; grid-template-columns: 1.04fr 1fr; gap: 1.2rem; align-items: start; }
+    .stage-summary { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 1.15rem; }
+    .stage-summary h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.45rem; }
+    .stage-summary p { font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0.85rem; }
+    .stage-outcome {
+      display: flex; gap: 0.5rem; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 0.75rem 0.9rem; font-size: 0.86rem; color: var(--text-secondary);
+    }
+
+    .stage-modules { display: flex; flex-direction: column; gap: 0.65rem; }
+    .stage-module-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+      width: 100%; text-align: right; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 0.8rem 0.95rem; cursor: pointer; transition: all 0.16s ease;
+    }
+
+    .stage-module-btn:hover { border-color: var(--accent); background: var(--surface-tint); }
+    .stage-module-title { font-weight: 800; font-size: 0.92rem; display: block; }
+    .stage-module-desc { font-size: 0.8rem; color: var(--muted); display: block; }
+
+    /* Filters & Search */
+    .controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 1.2rem; }
+    .search-wrap { position: relative; flex: 1 1 250px; max-width: 390px; }
+    .search-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 0.64rem 2.45rem 0.64rem 0.9rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16); }
+    .search-icon { position: absolute; right: 0.8rem; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .filter-pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      padding: 0.45rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .filter-pill.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+    /* Tracks */
+    .tracks-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+    .track-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+
+    .track-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .track-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.7rem; }
+    .track-title-group { display: flex; align-items: center; gap: 0.7rem; }
+    .track-icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; font-size: 1.2rem; flex-shrink: 0; }
+    .track-name { font-size: 1.06rem; font-weight: 800; line-height: 1.25; }
+    .track-level { font-size: 0.75rem; font-weight: 700; color: var(--muted); display: block; margin-top: 0.1rem; }
+    .track-badge { font-size: 0.72rem; font-weight: 800; padding: 0.22rem 0.6rem; border-radius: 999px; white-space: nowrap; }
+    .track-plain { font-size: 0.91rem; color: var(--text-secondary); }
+    .track-sublabel { font-size: 0.76rem; font-weight: 800; color: var(--muted); margin-bottom: 0.32rem; display: block; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .topic-chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      padding: 0.32rem 0.65rem; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.32rem; transition: all 0.14s ease;
+    }
+
+    .topic-chip:hover { border-color: var(--accent); background: var(--surface-tint); color: var(--accent-ink); }
+    .topic-chip.in-plan { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+    .track-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+      padding-top: 0.7rem; margin-top: auto; border-top: 1px solid var(--border);
+    }
+    .track-outcome { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .track-action-btn {
+      border: none; background: transparent; color: var(--accent);
+      font-size: 0.84rem; font-weight: 800; cursor: pointer; padding: 0.25rem 0.4rem; border-radius: 8px; white-space: nowrap;
+    }
+    .track-action-btn:hover { background: var(--surface-tint); }
+
+    /* Pythona Lab Grid */
+    .py-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .py-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1rem; display: flex; flex-direction: column; gap: 0.48rem;
+      text-align: right; cursor: pointer; transition: all 0.16s ease;
+    }
+    .py-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .py-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+    .py-file { font-family: var(--font-mono); font-size: 0.82rem; font-weight: 800; color: var(--accent); direction: ltr; }
+    .py-cat { font-size: 0.68rem; font-weight: 800; padding: 0.16rem 0.5rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-secondary); white-space: nowrap; }
+    .py-desc { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.45; }
+
+    /* Tools */
+    .tools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.85rem; }
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 0.95rem; text-align: right; cursor: pointer; transition: all 0.15s ease;
+    }
+    .tool-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .tool-head { display: flex; align-items: center; justify-content: space-between; gap: 0.45rem; margin-bottom: 0.38rem; }
+    .tool-name { font-weight: 800; font-size: 0.92rem; direction: ltr; unicode-bidi: isolate; }
+    .tool-tag { font-size: 0.68rem; font-weight: 800; padding: 0.16rem 0.48rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-secondary); white-space: nowrap; }
+    .tool-tag.day1 { background: var(--emerald-soft); color: var(--emerald); }
+    .tool-role { font-size: 0.81rem; color: var(--muted); line-height: 1.45; }
+
+    /* Career Bridge */
+    .career-panel {
+      display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 1.1rem;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1.2rem;
+    }
+    .career-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .career-item {
+      text-align: right; width: 100%; border: 1px solid var(--border); background: var(--bg);
+      border-radius: 12px; padding: 0.82rem 0.95rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; transition: all 0.15s ease;
+    }
+    .career-item.active { background: var(--surface-tint); border-color: var(--accent); color: var(--accent-ink); }
+    .career-item strong { display: block; font-size: 0.94rem; }
+    .career-item span { display: block; font-size: 0.78rem; color: var(--muted); }
+    .career-detail {
+      background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.25rem; display: flex; flex-direction: column; gap: 0.85rem;
+    }
+    .career-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; font-size: 0.89rem; color: var(--text-secondary); }
+    .career-bullets li { display: flex; align-items: flex-start; gap: 0.48rem; }
+
+    /* Quiz */
+    .quiz-section {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 1.7rem;
+      box-shadow: var(--shadow-md);
+    }
+    .quiz-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 1.4rem; align-items: start; }
+    .quiz-box { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 1.15rem; }
+    .quiz-q { font-weight: 800; font-size: 0.98rem; margin-bottom: 0.7rem; }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.5rem; }
+    .quiz-opt {
+      text-align: right; width: 100%; padding: 0.7rem 0.9rem; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.06);
+      color: #fff; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .quiz-opt.selected { background: #2dd4bf; color: #0f172a; border-color: #2dd4bf; font-weight: 800; }
+    .quiz-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 0.95rem; gap: 0.7rem; }
+    .quiz-result-card { background: #fff; color: #0f172a; border-radius: 16px; padding: 1.2rem; }
+    .quiz-result-card h3 { font-size: 1.12rem; font-weight: 800; color: #115e59; margin-bottom: 0.35rem; }
+    .quiz-result-card p { font-size: 0.89rem; color: #334155; margin-bottom: 0.8rem; }
+
+    /* Founder & Verified Diploma */
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .diploma-frame {
+      background: linear-gradient(135deg, #d4af37, #fef3c7 35%, #b45309 70%, #fbbf24);
+      padding: 8px;
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .diploma-inner {
+      background: #fdfbf7;
+      color: #1e293b;
+      border-radius: 10px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      border: 1px solid rgba(180, 83, 9, 0.35);
+    }
+
+    .diploma-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+
+    .diploma-cell {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+    }
+
+    .diploma-cell span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 700; }
+    .diploma-cell strong { display: block; font-size: 0.86rem; font-weight: 800; margin-top: 0.1rem; }
+
+    /* Contact Grid */
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 1.2rem; display: flex; flex-direction: column; gap: 0.25rem;
+      transition: all 0.16s ease;
+    }
+    .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .contact-card .c-icon { font-size: 1.35rem; margin-bottom: 0.2rem; }
+    .contact-card h4 { font-size: 0.98rem; font-weight: 800; }
+    .contact-card span { font-size: 0.83rem; color: var(--muted); overflow-wrap: anywhere; word-break: break-word; }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      bottom: 1.15rem;
+      left: 1.15rem;
+      z-index: 45;
+      background: #059669;
+      color: #fff;
+      padding: 0.68rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 12px 28px rgba(5, 150, 105, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wa-float:hover { background: #047857; transform: translateY(-2px); }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-block: 1.8rem 3.5rem;
+      margin-top: 2rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      background: rgba(15, 23, 42, 0.54);
+      backdrop-filter: blur(4px); z-index: 60; display: none;
+      align-items: center; justify-content: center; padding: 0.85rem;
+      overflow: hidden; overscroll-behavior: contain;
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: min(640px, 100%); max-width: 100%; max-height: min(88dvh, 760px); overflow-y: auto;
+      background: var(--surface); border-radius: 20px; box-shadow: var(--shadow-lg);
+      padding: 1.25rem; border: 1px solid var(--border);
+    }
+    .drawer-overlay { justify-content: flex-start; align-items: stretch; padding: 0; }
+    .drawer {
+      width: min(430px, 100%); max-width: 100%; height: 100%; height: 100dvh;
+      background: var(--surface); box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; border-inline-end: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .modal-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem;
+      padding-bottom: 0.85rem; border-bottom: 1px solid var(--border); margin-bottom: 0.95rem;
+    }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 1.15rem; cursor: pointer; display: grid; place-items: center;
+    }
+    .explain-block { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 0.85rem 1rem; margin-bottom: 0.8rem; }
+    .explain-block h4 { font-size: 0.82rem; font-weight: 800; color: var(--accent-ink); margin-bottom: 0.28rem; }
+    .explain-block p { font-size: 0.9rem; color: var(--text-secondary); }
+    .code-sample {
+      background: #0f172a; color: #e2e8f0; border-radius: 11px; padding: 0.8rem 0.95rem;
+      font-family: var(--font-mono); font-size: 0.8rem; direction: ltr; text-align: left; overflow-x: auto; margin-top: 0.4rem;
+    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+    .meta-chip { font-size: 0.76rem; font-weight: 700; padding: 0.22rem 0.62rem; border-radius: 999px; background: var(--surface-soft); color: var(--text-secondary); }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; padding-top: 0.75rem; border-top: 1px solid var(--border); margin-top: 0.45rem; }
+
+    .drawer-head { padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .drawer-progress { padding: 0.85rem 1.2rem; background: var(--surface-soft); border-bottom: 1px solid var(--border); }
+    .progress-bar-track { height: 9px; border-radius: 999px; background: var(--border-strong); overflow: hidden; margin-top: 0.4rem; }
+    .progress-bar-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .drawer-list { flex: 1; overflow-y: auto; padding: 0.95rem 1.2rem; display: flex; flex-direction: column; gap: 0.55rem; }
+    .plan-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.65rem; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 0.68rem 0.82rem; }
+    .plan-row.done { background: var(--surface-tint); border-color: var(--accent-soft); }
+    .plan-check { width: 19px; height: 19px; accent-color: var(--accent); cursor: pointer; }
+    .plan-row-title { font-weight: 800; font-size: 0.88rem; display: block; }
+    .plan-row.done .plan-row-title { text-decoration: line-through; color: var(--muted); }
+    .plan-row-cat { font-size: 0.74rem; color: var(--muted); }
+    .remove-btn { border: none; background: transparent; color: var(--muted); cursor: pointer; padding: 0.2rem 0.4rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; }
+    .remove-btn:hover { background: var(--rose-soft); color: var(--rose); }
+    .drawer-foot { padding: 0.95rem 1.2rem max(1.1rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--border); display: flex; gap: 0.55rem; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%) translateY(16px);
+      background: #0f172a; color: #fff; padding: 0.62rem 1.1rem; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 700; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; z-index: 80; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Tones */
+    .tone-teal { background: var(--accent-soft); color: var(--accent-ink); }
+    .tone-blue { background: var(--blue-soft); color: var(--blue); }
+    .tone-amber { background: var(--gold-soft); color: var(--gold); }
+    .tone-violet { background: var(--violet-soft); color: var(--violet); }
+    .tone-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .tone-rose { background: var(--rose-soft); color: var(--rose); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .stage-body, .career-panel, .quiz-grid, .trust-card { grid-template-columns: 1fr; }
+      .stage-tabs { grid-template-columns: repeat(2, 1fr); }
+      .tracks-grid { grid-template-columns: 1fr; }
+      .py-grid, .contact-grid { grid-template-columns: repeat(2, 1fr); }
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: grid; }
+    }
+    @media (max-width: 640px) {
+      #studentPortalBtn { display: none; }
+      .topbar-inner { gap: 0.45rem; }
+      .brand-title { font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .brand-sub { display: none; }
+      .brand { min-width: 0; flex: 1; gap: 0.45rem; }
+      .topbar-actions { gap: 0.35rem; flex-shrink: 0; }
+      .plan-btn { padding: 0.42rem 0.65rem; font-size: 0.82rem; }
+      .wa-float { bottom: max(1rem, env(safe-area-inset-bottom)); left: 0.85rem; padding: 0.58rem 0.9rem; font-size: 0.8rem; }
+    }
+    @media (max-width: 560px) {
+      .container { width: calc(100% - 1.25rem); max-width: calc(100% - 1.25rem); }
+      .hero { padding-top: 1.4rem; }
+      .hero h1 { font-size: 1.75rem; line-height: 1.3; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-metrics { grid-template-columns: repeat(2, 1fr); }
+      .stage-tabs, .py-grid, .tools-grid, .contact-grid, .diploma-meta-grid { grid-template-columns: 1fr; }
+      .drawer { width: 100%; border-inline-end: none; }
+      .drawer-head { padding: 0.95rem 1rem; gap: 0.5rem; }
+      .drawer-progress, .drawer-list { padding-inline: 1rem; }
+      .drawer-foot { padding-inline: 1rem; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+      .drawer-foot .btn { flex: 1; justify-content: center; }
+    }
+
+    /* Fix A: Prevent toast overlapping floating WhatsApp button on mobile */
+    @media (max-width: 640px) {
+      .toast { bottom: calc(4.8rem + env(safe-area-inset-bottom)); }
+    }
+
+    /* Fix B: Keyboard accessibility focus rings */
+    .btn:focus-visible,
+    .icon-btn:focus-visible,
+    .plan-btn:focus-visible,
+    .filter-pill:focus-visible,
+    .topic-chip:focus-visible,
+    .stage-tab:focus-visible,
+    .stage-module-btn:focus-visible,
+    .mini-step:focus-visible,
+    .py-card:focus-visible,
+    .tool-card:focus-visible,
+    .career-item:focus-visible,
+    .quiz-opt:focus-visible,
+    .plan-check:focus-visible,
+    .close-btn:focus-visible,
+    .track-action-btn:focus-visible,
+    .search-input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Fix C: Respect reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Fix G: Larger mobile menu touch target (44x44px) */
+    @media (max-width: 820px) {
+      .menu-toggle { min-width: 44px; min-height: 44px; }
+    }
+
+    /* Clean print styling */
+    @media print {
+      .topbar, .wa-float, .overlay, .toast, .hero-actions, .quiz-box { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      .section { padding-block: 1rem !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">🐺</span>
+        <span>
+          مكتبة البرمجة الشاملة
+          <span class="brand-sub">BLACK-K92N.WOLF · Karim Nour</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#roadmap">الرحلة</a>
+        <a href="#tracks">المسارات</a>
+        <a href="#pythona">مختبر Pythona</a>
+        <a href="#tools">البرامج</a>
+        <a href="#trust">الديبلوم</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="plan-btn" id="studentPortalBtn" style="background:var(--surface-soft);color:var(--text);border:1px solid var(--border-strong);" title="دخول الطلاب إلى المنصة">🎓 دخول الطلاب</button>
+        <button type="button" class="icon-btn" id="themeToggle" title="تبديل المظهر الفاتح/الداكن" aria-label="تبديل المظهر">🌙</button>
+        <button type="button" class="plan-btn" id="openPlanBtn" aria-label="فتح خطتي الشخصية">
+          <span>خطتي</span>
+          <span class="plan-badge" id="planCount">0</span>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#roadmap">الرحلة خطوة بخطوة</a>
+      <a href="#tracks">كل المسارات والشرح البسيط</a>
+      <a href="#pythona">مختبر أمثلة Pythona (19 عنصراً)</a>
+      <a href="#tools">أهم البرامج</a>
+      <a href="#careers">فرص العمل</a>
+      <a href="#trust">الديبلوم الرسمي والخبرة</a>
+      <a href="#contact">تواصل مع كريم نور</a>
+      <button type="button" id="mobileStudentPortalBtn" style="text-align:right;padding:0.6rem 0.8rem;border-radius:10px;font-weight:700;color:var(--accent);background:var(--surface-soft);border:none;cursor:pointer;font-family:inherit;font-size:inherit;">🎓 دخول الطلاب (المدرسة)</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">🐺 BLACK-K92N.WOLF · نسخة 2026 · تعمل 100% بدون إنترنت</span>
+          <h1>
+            ابدأ رحلتك في البرمجة
+            <span class="accent-word">وأنت فاهم كل خطوة</span>
+            … بإشراف موثّق!
+          </h1>
+          <p class="hero-desc">
+            إعداد المهندس <strong>كريم نور (Karim Nour)</strong> — خريج تطوير الأنظمة <span class="ltr">C#/.NET</span> من <strong>Lexicon Linköping (السويد)</strong>. بدل الأسماء الغريبة والأكواد المخيفة، كل مهارة وبرنامج ومثال عملي هنا مشروح بكلام عربي بسيط وتشبيه من الواقع.
+          </p>
+          <div class="hero-promise">
+            <strong>اضغط على أي مصطلح أو برنامج أو مثال Pythona</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
+          </div>
+          <div class="hero-actions">
+            <a href="#quiz" class="btn btn-primary">حدد مسارك في 30 ثانية</a>
+            <a href="#pythona" class="btn btn-secondary">🧪 مختبر Pythona (19 عنصراً)</a>
+            <a href="https://wa.me/46763150744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 واتساب مباشر</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric"><strong>8 مسارات</strong><span>من الصفر للتخصص</span></div>
+            <div class="metric"><strong>19 عنصراً</strong><span>18 مثال Pythona + دليل</span></div>
+            <div class="metric"><strong>12 برنامج</strong><span>مشروح بدوره الحقيقي</span></div>
+            <div class="metric"><strong>+9.5K</strong><span>متابع على Instagram</span></div>
+          </div>
+        </div>
+
+        <aside class="compass-card" aria-label="معاينة سريعة للرحلة">
+          <div class="compass-head">
+            <span style="font-weight:900; font-size:0.98rem;">خريطة الطالب الذكية</span>
+            <span class="pill-soft">اضغط للاستكشاف</span>
+          </div>
+          <div class="mini-journey" id="miniJourney"></div>
+          <div class="compass-explain" id="compassExplain"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">أولاً: كيف تمشي بدون ما تتوه؟</span>
+            <h2 class="section-title">الرحلة مرتبة على 4 مراحل واضحة</h2>
+            <p class="section-sub">ما يحتاج تتعلم كل شيء مرة واحدة. اختر أي مرحلة لترى هدفها والخطوات التي تبدأ بها.</p>
+          </div>
+        </div>
+        <div class="roadmap-shell">
+          <div class="stage-tabs" id="stageTabs" role="tablist"></div>
+          <div class="stage-body" id="stageBody"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracks Explorer -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ثانياً: محتوى المكتبة الشاملة</span>
+            <h2 class="section-title">كل المسارات… مع شرح بسيط لكل مصطلح</h2>
+            <p class="section-sub">ابحث أو صفِّ حسب المجال، واضغط على أي مصطلح (<span class="ltr">Python</span>، <span class="ltr">React.js</span>، <span class="ltr">SQL</span>، <span class="ltr">Kali Linux</span>) لتفهمه قبل ما تكتب سطر كود.</p>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="trackSearch" class="search-input" placeholder="ابحث عن لغة أو مهارة أو مصطلح..." />
+          </div>
+          <div class="filter-pills" id="trackFilters"></div>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pythona Examples Lab (18 files) -->
+    <section class="section" id="pythona">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">ثالثاً: التطبيق العملي · Python 3.15 على iOS/iPadOS</span>
+            <h2 class="section-title">مختبر أمثلة Pythona (18 مشروعاً حقيقياً)</h2>
+            <p class="section-sub">مجموعة الأمثلة العملية التي تثبت أن البرمجة ممتعة وتشتغل مباشرة على جهازك. اضغط على أي ملف لمعرفة فكرته، المكتبات المستخدمة، وما ستتعلمه منه.</p>
+          </div>
+          <div class="filter-pills" id="pyFilters"></div>
+        </div>
+        <div class="py-grid" id="pyGrid"></div>
+      </div>
+    </section>
+
+    <!-- Pathfinder Quiz -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="quiz-section">
+          <div class="quiz-grid">
+            <div>
+              <span class="pill-soft" style="background: rgba(45,212,191,0.2); color:#99f6e4; margin-bottom:0.65rem; display:inline-block;">مساعد اختيار المسار</span>
+              <h2 style="font-size:1.5rem; font-weight:900; margin-bottom:0.45rem;">محتار من وين تبدأ؟<br/>جاوب 3 أسئلة بسيطة بس</h2>
+              <p style="color:rgba(255,255,255,0.84); font-size:0.94rem;">يعطيك المساعد أفضل مسار داخل المكتبة مع خطة بداية جاهزة تضيفها مباشرة إلى «خطتي الشخصية».</p>
+            </div>
+            <div class="quiz-box" id="quizBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">رابعاً: عدّتك الجاهزة</span>
+            <h2 class="section-title">أهم البرامج اللي راح تمر عليها</h2>
+            <p class="section-sub">البرامج المعلمة بوسم «ابدأ بها» تكفيك لأول شهر. اضغط على أي برنامج لمعرفة دوره الحقيقي.</p>
+          </div>
+          <div class="filter-pills" id="toolFilters"></div>
+        </div>
+        <div class="tools-grid" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Careers -->
+    <section class="section" id="careers">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">خامساً: وين تودّيك هذه المهارات؟</span>
+            <h2 class="section-title">فرص العمل بعد ما تبني أساسك</h2>
+            <p class="section-sub">اختر أي مجال لترى كيف يرتبط مباشرة بمسارات المكتبة.</p>
+          </div>
+        </div>
+        <div class="career-panel">
+          <div class="career-list" id="careerList"></div>
+          <div class="career-detail" id="careerDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Diploma -->
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">سادساً: التوثيق الرسمي والمصداقية</span>
+            <h2 class="section-title">المؤسس والديبلوم الرسمي · Lexicon Sweden</h2>
+            <p class="section-sub">المدرسة مبنية على خلفية هندسية حقيقية موثقة في تطوير الأنظمة والبرمجيات.</p>
+          </div>
+          <span class="pill-soft" style="background:var(--emerald-soft); color:var(--emerald);">Verified Diploma ✅</span>
+        </div>
+
+        <div class="trust-card">
+          <div class="diploma-frame">
+            <div class="diploma-inner">
+              <div style="font-size:0.75rem; font-weight:800; color:#b45309; letter-spacing:1px; margin-bottom:0.25rem;">OFFICIAL DIPLOMA · SWEDEN 🇸🇪</div>
+              <div style="font-size:1.7rem; font-weight:900; font-style:italic; color:#0f172a; margin-bottom:0.3rem;">Diplom</div>
+              <div style="font-size:0.86rem; color:#475569; margin-bottom:0.5rem;">Systemutvecklarutbildning med fokus på</div>
+              <div style="display:inline-block; background:#fef3c7; color:#92400e; padding:0.2rem 0.7rem; border-radius:999px; font-weight:900; font-size:0.9rem; margin-bottom:0.7rem;">C# / .NET</div>
+              <div style="font-size:1.25rem; font-weight:900; color:#0f172a; margin-bottom:0.25rem;">Karim Nour</div>
+              <div style="font-size:0.82rem; color:#475569; margin-bottom:0.6rem;">Lexicon Linköping · 2019-11-26 ← 2020-05-29</div>
+              <div style="border-top:1px solid #e2e8f0; padding-top:0.55rem; font-size:0.76rem; color:#64748b;">
+                Issued in Linköping: <strong>2020-12-21</strong> · Signed by <strong>Johan Melander</strong>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:0.85rem;">
+              <div style="width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg,#0f172a,#0f766e); color:#fbbf24; font-weight:900; display:grid; place-items:center; font-size:1.15rem; border:1px solid rgba(251,191,36,0.4);">KN</div>
+              <div>
+                <h3 style="font-size:1.2rem; font-weight:900;">كريم نور · Karim Nour</h3>
+                <span style="font-size:0.8rem; color:var(--accent); font-weight:800; direction:ltr; display:inline-block;">Systems Architect | C#/.NET | PostgreSQL</span>
+              </div>
+            </div>
+            <p style="font-size:0.92rem; color:var(--text-secondary);">
+              مؤسس <strong>BLACK-K92N.WOLF</strong> (Systems • Knowledge • Execution) — أتمّ بنجاح برنامج تطوير الأنظمة لدى أكاديمية <strong>Lexicon Linköping</strong> في السويد بتخصص <span class="ltr">C# / .NET</span>. هدف هذه المدرسة هو توصيل المعرفة البرمجية بوضوح ومنهجية عملية يفهمها المبتدئ والعميل من أول نظرة.
+            </p>
+            <div class="diploma-meta-grid">
+              <div class="diploma-cell"><span>الجهة المانحة</span><strong>Lexicon Linköping — السويد</strong></div>
+              <div class="diploma-cell"><span>التخصص الدقيق</span><strong>C# / .NET</strong></div>
+              <div class="diploma-cell"><span>فترة البرنامج</span><strong class="ltr" style="text-align:right;">2019-11-26 → 2020-05-29</strong></div>
+              <div class="diploma-cell"><span>تاريخ الإصدار</span><strong class="ltr" style="text-align:right;">2020-12-21 · Linköping</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">سابعاً: قنوات التواصل الرسمية</span>
+            <h2 class="section-title">تواصل مع كريم نور مباشرة</h2>
+            <p class="section-sub">عندك سؤال، استشارة، أو تريد طلب فلاشة مكتبة البرمجة الشاملة؟ كل الروابط الرسمية موثّقة هنا.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <a href="https://wa.me/46763150744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener" class="contact-card">
+            <div class="c-icon">💬</div>
+            <h4>WhatsApp Business</h4>
+            <span class="ltr" style="text-align:right;">+46 76 315 07 44</span>
+            <span style="color:var(--emerald); font-weight:700; font-family:var(--font-mono); font-size:0.78rem;">@black_k92n_wolf</span>
+          </a>
+
+          <a href="mailto:karimnnour920501@gmail.com" class="contact-card">
+            <div class="c-icon">📧</div>
+            <h4>Gmail</h4>
+            <span class="ltr" style="text-align:right;">karimnnour920501@gmail.com</span>
+          </a>
+
+          <a href="https://instagram.com/karim_nour92" target="_blank" rel="noopener" class="contact-card">
+            <div class="c-icon">📸</div>
+            <h4>Instagram</h4>
+            <span class="ltr" style="text-align:right;">@karim_nour92</span>
+            <span style="font-size:0.78rem;">+9.5K متابع</span>
+          </a>
+
+          <a href="https://www.facebook.com/search/top?q=Karim%20Nour" target="_blank" rel="noopener" class="contact-card">
+            <div class="c-icon">👍</div>
+            <h4>Facebook</h4>
+            <span>Karim Nour</span>
+          </a>
+
+          <a href="https://github.com/karimnnour920501-blip" target="_blank" rel="noopener" class="contact-card">
+            <div class="c-icon">🐙</div>
+            <h4>GitHub</h4>
+            <span class="ltr" style="text-align:right;">karimnnour920501-blip</span>
+            <span style="font-size:0.78rem;">18+ مستودع</span>
+          </a>
+
+          <div class="contact-card">
+            <div class="c-icon">🐺</div>
+            <h4>المؤسس والهوية</h4>
+            <span>كريم نور · BLACK-K92N.WOLF</span>
+            <span style="font-size:0.78rem;">Systems • Knowledge • Execution</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>🐺 BLACK-K92N.WOLF · مكتبة البرمجة الشاملة</strong> — إعداد كريم نور (Karim Nour) · خريج Lexicon Linköping (C#/.NET)
+      </div>
+      <div>
+        © <span id="currentYear">2026</span> جميع الحقوق محفوظة · تعمل 100% بدون إنترنت
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/46763150744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener" class="wa-float">
+    <span>💬</span>
+    <span>واتساب كريم نور</span>
+  </a>
+
+  <!-- Explanation Modal -->
+  <div class="overlay" id="explainOverlay" role="dialog" aria-modal="true" aria-labelledby="explainTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <span class="pill-soft" id="explainCategory" style="margin-bottom:0.4rem; display:inline-block;"></span>
+          <h3 id="explainTitle" style="font-size:1.25rem; font-weight:900; line-height:1.3;"></h3>
+        </div>
+        <button type="button" class="close-btn" id="closeExplainBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div id="explainContent"></div>
+    </div>
+  </div>
+
+  <!-- Plan Drawer -->
+  <div class="overlay drawer-overlay" id="planOverlay" role="dialog" aria-modal="true" aria-labelledby="planDrawerTitle">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <div>
+          <h3 id="planDrawerTitle" style="font-size:1.12rem; font-weight:900;">خطتي الشخصية</h3>
+          <span style="font-size:0.78rem; color:var(--muted);">كل ما اخترته لتبدأ به بوضوح</span>
+        </div>
+        <button type="button" class="close-btn" id="closePlanBtn" aria-label="إغلاق">×</button>
+      </div>
+      <div class="drawer-progress">
+        <div style="display:flex; justify-content:space-between; font-size:0.84rem; font-weight:800;">
+          <span>نسبة الإنجاز</span>
+          <span id="planProgressLabel">0 من 0</span>
+        </div>
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="planProgressFill"></div></div>
+      </div>
+      <div class="drawer-list" id="planList"></div>
+      <div class="drawer-foot">
+        <button type="button" class="btn btn-primary" id="copyPlanBtn" style="flex:1;">نسخ خطتي</button>
+        <button type="button" class="btn btn-ghost" id="clearPlanBtn">مسح الكل</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const GLOSSARY = {
+        'basics-course': { title: 'كورس أساسيات البرمجة', category: 'أساسيات البرمجة', level: 'من الصفر تماماً', analogy: 'مثل تعلم قواعد السير قبل ما تسوق سيارة: تفهم كيف يفكر الكمبيوتر قبل ما تحفظ أوامر أي لغة.', why: 'يمنعك من الحفظ الأعمى، ويجعلك تفهم أي لغة برمجة جديدة بسرعة أكبر.', example: 'تقسيم أي مهمة كبيرة إلى خطوات صغيرة واضحة (مثلاً: حساب فاتورة مطعم مع الخصم).', next: 'انتقل بعدها إلى المتغيرات والشروط والحلقات.', code: '' },
+        'variables': { title: 'المتغيرات (Variables)', category: 'أساسيات البرمجة', level: 'أول أسبوع', analogy: 'صناديق عليها ملصقات: صندوق "الاسم" وصندوق "العمر".', why: 'كل برنامج يحتاج يتذكر معلومات مؤقتاً أثناء عمله.', example: 'تخزين اسم الطالب ودرجته لطباعة رسالة ترحيب مخصصة.', next: 'جرّب بعدها الجمل الشرطية (If / Else).', code: 'name = "كريم"\nscore = 95\nprint("أهلاً", name, "درجتك:", score)' },
+        'if-else': { title: 'الجمل الشرطية (If / Else)', category: 'أساسيات البرمجة', level: 'أول أسبوع', analogy: 'مثل الشرطي على المفترق: إذا الجو ممطر خذ المظلة، وإلا اطلع بدونها.', why: 'تخلي البرنامج ذكي ويتخذ قرارات حسب الموقف.', example: 'إذا كلمة السر صحيحة افتح الحساب، وإلا اعرض رسالة خطأ.', next: 'تعلّم بعدها الحلقات التكرارية (Loops).', code: 'if score >= 50:\n    print("ناجح!")\nelse:\n    print("حاول مرة أخرى")' },
+        'loops': { title: 'الحلقات التكرارية (Loops)', category: 'أساسيات البرمجة', level: 'أول أسبوعين', analogy: 'بدل كتابة رسالة ترحيب 100 مرة، يرسلها الكمبيوتر للكل في ثانية.', why: 'توفر وقتك وتنجز المهام المكررة بدقة.', example: 'طباعة قائمة الطلاب أو إرسال إشعارات تلقائياً.', next: 'بعدها التفكير المنطقي وحل المشكلات.', code: 'for i in range(1, 4):\n    print("درس رقم", i)' },
+        'logic': { title: 'التفكير المنطقي وحل المشكلات', category: 'أساسيات البرمجة', level: 'مهارة مستمرة', analogy: 'مثل حل لغز أو ترتيب خطوات: تحلل المشكلة وتصل لأقصر حل صحيح.', why: 'السوق يدفع مقابل حل المشكلات وليس حفظ الكود.', example: 'تصميم خطوات نظام حجز مواعيد قبل كتابة أي سطر برمجي.', next: 'انتقل مباشرة إلى Python.', code: '' },
+        'python-core': { title: 'كتابة البرامج بلغة Python', category: 'Python', level: 'ممتاز للمبتدئ', analogy: 'مثل جمل إنجليزية بسيطة تقرؤها وتفهمها فوراً.', why: 'أسرع لغة لتكسر بها حاجز الخوف وتبني برامج حقيقية.', example: 'آلة حاسبة، منظم مصاريف، أو أداة ترتيب ملفات.', next: 'نفّذ مشاريع عملية وجرّب مختبر أمثلة Pythona بالأسفل.', code: 'def welcome(name):\n    return f"أهلاً بك يا {name}!"\nprint(welcome("بطل"))' },
+        'python-projects': { title: 'مشاريع عملية بـ Python', category: 'Python', level: 'مبتدئ ← متوسط', analogy: 'مثل نزولك المسبح الحقيقي بعد قراءة أساسيات السباحة.', why: 'تثبّت المعلومة وتبني لك معرض أعمال حقيقي.', example: 'الأمثلة الـ 18 الموجودة في مختبر Pythona داخل هذه الصفحة!', next: 'ارفع مشاريعك على GitHub.', code: '' },
+        'python-gateway': { title: 'بوابة الذكاء الاصطناعي والبيانات والويب', category: 'Python', level: 'رؤية مستقبلية', analogy: 'جواز سفر يفتح لك أكثر من تخصص مطلوب.', why: 'نفس اللغة تخدمك في AI وتحليل البيانات وDjango للويب.', example: 'تبدأ بـ Python ← ثم Pandas أو Django أو Machine Learning.', next: 'استكشف قسم فرص العمل ومسارات التخصص.', code: '' },
+        'git-versions': { title: 'حفظ جميع إصدارات المشروع (Git)', category: 'Git & GitHub', level: 'ضروري لكل مبرمج', analogy: 'مثل آلة زمن أو زر Undo لمشروعك بالكامل.', why: 'لو أخطأت بالتعديل، ترجع للنسخة الشغالة خلال ثوانٍ.', example: 'حفظ كل ميزة جديدة بنقطة (Commit) واضحة.', next: 'ارفع نسخك على GitHub.', code: 'git init\ngit add .\ngit commit -m "أول نسخة"' },
+        'github-upload': { title: 'رفع مشاريعك على GitHub', category: 'Git & GitHub', level: 'معرض أعمالك', analogy: 'خزانة سحابية + سيرة ذاتية عملية لمشاريعك.', why: 'العميل والشركة يريدان رؤية كودك الحقيقي قبل التعاقد.', example: 'نشر المشروع مع ملف README يشرح فكرته.', next: 'تعلّم العمل الجماعي بالفروع (Branches).', code: 'git push origin main' },
+        'git-team': { title: 'إدارة الأكواد باحتراف داخل فريق', category: 'Git & GitHub', level: 'جاهزية للشركات', analogy: '5 مهندسين يبنون نفس المنزل بدون أن يخرب واحد شغل الآخر.', why: 'هذا هو الروتين اليومي في شركات البرمجيات.', example: 'استخدام الفروع وطلبات الدمج (Pull Requests).', next: 'جرّب GitHub Desktop إن كنت تفضل الواجهة المرئية.', code: '' },
+        'arrays': { title: 'Arrays (المصفوفات)', category: 'Data Structures & Algorithms', level: 'أساس المقابلات', analogy: 'صف خزائن مرقمة بجانب بعضها.', why: 'الأكثر استخداماً لتخزين قوائم البيانات.', example: 'قائمة أسعار المنتجات أو أسماء الطلاب.', next: 'انتقل لـ Strings و Searching.', code: 'tracks = ["Web", "Mobile", "AI"]\nprint(tracks[0])' },
+        'strings': { title: 'Strings (النصوص)', category: 'Data Structures & Algorithms', level: 'مبتدئ', analogy: 'سلسلة حروف تصنع الكلمات والرسائل.', why: 'أغلب البيانات اليومية نصوص وإيميلات وأسماء.', example: 'التحقق من وجود @ داخل البريد الإلكتروني.', next: 'تدرّب على البحث وتنظيف النصوص.', code: 'print("@" in "karim@example.com")' },
+        'linked-lists': { title: 'Linked Lists (القوائم المرتبطة)', category: 'Data Structures & Algorithms', level: 'متوسط', analogy: 'عربات قطار، كل عربة تشير للعربة التي بعدها.', why: 'مرنة جداً عند الإضافة والحذف في منتصف القائمة.', example: 'قائمة تشغيل أو سجل الرجوع/التقدم.', next: 'تسهّل عليك فهم الأشجار (Trees).', code: '' },
+        'trees': { title: 'Trees (الأشجار)', category: 'Data Structures & Algorithms', level: 'متوسط ← متقدم', analogy: 'مجلد رئيسي وداخله مجلدات فرعية متشعبة.', why: 'تنظّم البيانات الضخمة وتسرّع البحث.', example: 'تصنيفات المتجر الإلكتروني.', next: 'اربطها بـ Searching و Sorting.', code: '' },
+        'searching': { title: 'Searching Algorithms', category: 'Data Structures & Algorithms', level: 'أساس المقابلات', analogy: 'فتح القاموس من المنتصف بدل البدء من الصفحة الأولى.', why: 'يحوّل البحث إلى لحظي حتى في ملايين السجلات.', example: 'البحث الثنائي (Binary Search).', next: 'تعلّم خوارزميات الترتيب (Sorting).', code: '' },
+        'sorting': { title: 'Sorting Algorithms', category: 'Data Structures & Algorithms', level: 'أساس المقابلات', analogy: 'ترتيب المنتجات من الأرخص إلى الأغلى.', why: 'الترتيب يسهّل العرض ويسرّع البحث.', example: 'فرز نتائج المتجر حسب السعر أو التقييم.', next: 'تدرّب على مسائل بسيطة يومياً.', code: '' },
+        'html': { title: 'HTML', category: 'تطوير الويب • Front-End', level: 'أول خطوة بالويب', analogy: 'هيكل المبنى: أين العنوان، الصورة، والزر.', why: 'كل صفحة ويب في العالم مبنية بـ HTML.', example: 'إنشاء صفحة تعريفية بسيطة.', next: 'تزيينها بـ CSS.', code: '<h1>أهلاً بك</h1>\n<button>ابدأ الآن</button>' },
+        'css': { title: 'CSS', category: 'تطوير الويب • Front-End', level: 'مبتدئ', analogy: 'الدهان والديكور والإضاءة.', why: 'تجعل الموقع جميلاً ومتجاوباً على الموبايل.', example: 'تنسيق الألوان والخطوط والبطاقات.', next: 'إضافة التفاعل بـ JavaScript.', code: 'button { background: #0f766e; color: #fff; }' },
+        'javascript': { title: 'JavaScript', category: 'تطوير الويب • Front-End', level: 'أساسي جداً للويب', analogy: 'الكهرباء والحركة والأبواب التلقائية في المبنى.', why: 'تحوّل الموقع من ثابت إلى تفاعلي حي.', example: 'عند الضغط على زر يتغير النص فوراً.', next: 'اختيار إطار مثل React أو Vue أو Angular.', code: 'btn.addEventListener("click", () => {\n  msg.textContent = "تم التفاعل!";\n});' },
+        'bootstrap': { title: 'Bootstrap', category: 'تطوير الويب • Front-End', level: 'مسرّع عمل', analogy: 'أثاث جاهز للتركيب السريع.', why: 'يسرّع تصميم الصفحات المتجاوبة.', example: 'لوحة تحكم أو صفحة هبوط خلال ساعات.', next: 'قارنه مع Tailwind CSS.', code: '' },
+        'tailwind': { title: 'Tailwind CSS', category: 'تطوير الويب • Front-End', level: 'مطلوب جداً', analogy: 'مكعبات تصميم صغيرة تمنحك حرية كاملة.', why: 'الأكثر استخداماً مع React والمشاريع الحديثة.', example: 'بناء واجهة مخصصة نظيفة بسرعة.', next: 'استخدمه مع React.js.', code: '' },
+        'react': { title: 'React.js', category: 'تطوير الويب • Front-End', level: 'الأكثر طلباً', analogy: 'بناء الموقع من مكونات قابلة لإعادة الاستخدام.', why: 'مطلوب جداً في الشركات والعمل الحر.', example: 'منصة تعليمية أو متجر تفاعلي.', next: 'اربطه مع Node.js أو Django.', code: '' },
+        'vue': { title: 'Vue.js', category: 'تطوير الويب • Front-End', level: 'سهل وأنيق', analogy: 'يشبه React بأسلوب قراءة أبسط.', why: 'ممتاز لبناء تطبيقات ويب بسرعة.', example: 'لوحة إدارة مدرسة أو عيادة.', next: 'تعلّم إطاراً واحداً وأتقنه.', code: '' },
+        'angular': { title: 'Angular', category: 'تطوير الويب • Front-End', level: 'مشاريع كبرى', analogy: 'حقيبة عدة متكاملة للمباني الضخمة.', why: 'تفضله البنوك والمؤسسات الكبرى.', example: 'أنظمة إدارية ضخمة.', next: 'مناسب بعد إتقان الأساسيات.', code: '' },
+        'nodejs': { title: 'Node.js', category: 'تطوير الويب • Back-End', level: 'متوسط', analogy: 'المطبخ الخلفي الذي يحضّر الطلبات للمستخدم.', why: 'يجعلك تبني الخادم بنفس لغة JavaScript.', example: 'معالجة الطلبات وحفظ بيانات المستخدمين.', next: 'استخدم معه Express.js.', code: '' },
+        'express': { title: 'Express.js', category: 'تطوير الويب • Back-End', level: 'متوسط', analogy: 'منظّم الطلبات داخل المطبخ.', why: 'يبسّط بناء الـ APIs.', example: 'رابط لعرض الدورات وآخر لتسجيل طالب.', next: 'اربطه بـ MySQL أو MongoDB.', code: '' },
+        'mysql': { title: 'MySQL', category: 'تطوير الويب • قواعد البيانات', level: 'أساسي ومطلوب', analogy: 'جداول منظمة ودقيقة (صفوف وأعمدة).', why: 'تحفظ بيانات العملاء والفواتير بأمان.', example: 'جداول الطلاب والدورات والمدفوعات.', next: 'تعلّم لغة SQL.', code: 'SELECT name FROM students;' },
+        'mongodb': { title: 'MongoDB', category: 'تطوير الويب • قواعد البيانات', level: 'متوسط', analogy: 'ملفات مرنة لا تشترط شكلاً واحداً لكل سجل.', why: 'مناسبة لتطبيقات Node.js و React الحديثة.', example: 'منتجات متجر بخصائص مختلفة.', next: 'اربطها بـ Express.js.', code: '' },
+        'django': { title: 'Django', category: 'تطوير الويب • Back-End', level: 'متوسط', analogy: 'ورشة جاهزة بكل الأدوات والأمان مسبقاً.', why: 'إطار Python قوي وسريع لمواقع الويب.', example: 'منصة تعليمية كاملة مع لوحة تحكم.', next: 'خيار رائع لمحبي Python.', code: '' },
+        'flutter': { title: 'Flutter', category: 'تطوير تطبيقات الموبايل', level: 'شائع جداً عربياً', analogy: 'تكتب التطبيق مرة واحدة ليعمل على Android و iPhone.', why: 'يوفر الوقت والتكلفة ومطلوب في الخليج ومصر.', example: 'تطبيق توصيل أو متجر موبايل.', next: 'اربطه مع Firebase.', code: '' },
+        'react-native': { title: 'React Native', category: 'تطوير تطبيقات الموبايل', level: 'متوسط', analogy: 'نفس مهارة React للويب لكن لتطبيقات الجوال.', why: 'انتقال سريع من الويب إلى الموبايل.', example: 'تطبيق حجوزات أو متابعة طلبات.', next: 'اربطه بـ APIs و Firebase.', code: '' },
+        'firebase': { title: 'Firebase', category: 'تطوير تطبيقات الموبايل', level: 'مسرّع ممتاز', analogy: 'خادم جاهز من Google لتسجيل الدخول والبيانات.', why: 'يطلق تطبيقك بسرعة دون بناء خادم معقد.', example: 'إشعارات ودردشة فورية.', next: 'مكمل مثالي لـ Flutter.', code: '' },
+        'py-data': { title: 'Python for Data Analysis', category: 'الذكاء الاصطناعي والبيانات', level: 'بداية البيانات', analogy: 'عدسة تحوّل آلاف الأرقام إلى إجابات واضحة.', why: 'تساعد الشركات على فهم الأرباح والخسائر.', example: 'تحليل مبيعات سنة كاملة خلال ثوانٍ (انظر مثال pandas_demo.py).', next: 'انتقل لـ Data Visualization و SQL.', code: '' },
+        'ml': { title: 'Machine Learning', category: 'الذكاء الاصطناعي والبيانات', level: 'متوسط ← متقدم', analogy: 'يتعلم الكمبيوتر الأنماط من الأمثلة بدل كتابة كل قاعدة يدوياً.', why: 'أساس التوقعات وكشف الاحتيال والتوصيات.', example: 'تصنيف وتوقع البيانات (انظر مثال ml_visualization.py).', next: 'تعمق بعدها في Deep Learning.', code: '' },
+        'dl': { title: 'Deep Learning', category: 'الذكاء الاصطناعي والبيانات', level: 'متقدم', analogy: 'شبكات عصبية لفهم الصور والصوت والنصوص.', why: 'خلف التعرف على الوجوه والترجمة الفورية.', example: 'نماذج رؤية حاسوبية و CoreML.', next: 'ابدأ بعد Python و ML.', code: '' },
+        'dataviz': { title: 'Data Visualization', category: 'الذكاء الاصطناعي والبيانات', level: 'ممتع ومطلوب', analogy: 'رسم بياني واحد يوضح ما يعجز عنه جدول ضخم.', why: 'يقنع العميل والإدارة بسرعة.', example: 'لوحة رسوم مبيعات تفاعلية.', next: 'ادمجها مع Pandas و SQL.', code: '' },
+        'sql': { title: 'SQL', category: 'الذكاء الاصطناعي والبيانات', level: 'مطلوبة في أغلب الوظائف', analogy: 'سؤال دقيق لأمين مكتبة عملاقة.', why: 'مشتركة بين تحليل البيانات وتطوير الويب.', example: 'استخراج أفضل العملاء مبيعاً هذا الشهر.', next: 'سهلة وقريبة من الإنجليزية.', code: 'SELECT name FROM customers WHERE orders > 3;' },
+        'networking': { title: 'Networking (الشبكات)', category: 'الأمن السيبراني', level: 'أول حجر أساس', analogy: 'خريطة الطرق بين الأجهزة والمواقع.', why: 'لا تحمي بيتاً قبل فهم أبوابه وممراته.', example: 'فهم IP و DNS وكيف يفتح الموقع.', next: 'انتقل لـ Linux.', code: '' },
+        'linux': { title: 'Linux', category: 'الأمن السيبراني', level: 'ضروري جداً', analogy: 'النظام الذي تعتمد عليه معظم خوادم الإنترنت.', why: 'تحكم عميق وأساسي لأدوات الحماية.', example: 'إدارة الملفات والصلاحيات من الطرفية.', next: 'بعدها Kali Linux.', code: '' },
+        'kali': { title: 'Kali Linux', category: 'الأمن السيبراني', level: 'متخصص (قانوني فقط)', analogy: 'صندوق عدة لخبير الحماية.', why: 'فحص أمان الأنظمة المصرح باختبارها.', example: 'مختبرات تدريبية قانونية ومعزولة.', next: 'جرّب Nmap و Wireshark.', code: '' },
+        'nmap': { title: 'Nmap', category: 'الأمن السيبراني', level: 'أداة فحص أساسية', analogy: 'حارس يتأكد أي الأبواب مفتوحة في المبنى.', why: 'يكشف المنافذ والخدمات لتعزيز الحماية.', example: 'فحص جهاز مختبر محلي مصرح به.', next: 'للاستخدام القانوني فقط.', code: '' },
+        'wireshark': { title: 'Wireshark', category: 'الأمن السيبراني', level: 'تحليل الشبكات', analogy: 'عدسة تراقب حركة البيانات داخل الشبكة.', why: 'يكشف الأعطال والسلوك المريب.', example: 'تحليل حزم الاتصال في مختبر تعليمي.', next: 'يثبت فهمك للشبكات.', code: '' },
+        'burpsuite': { title: 'Burp Suite', category: 'الأمن السيبراني', level: 'أمن الويب', analogy: 'نقطة تفتيش بين المتصفح والموقع.', why: 'الأداة الأشهر لاكتشاف ثغرات الويب وإغلاقها.', example: 'فحص نموذج دخول في بيئة تدريب.', next: 'مرتبطة بـ SQLi و XSS.', code: '' },
+        'sqli': { title: 'SQL Injection', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'عبارة خادعة تخدع قاعدة البيانات غير المحمية.', why: 'فهمها يحمي كودك من الاختراق.', example: 'الوقاية عبر Parameterized Queries.', next: 'تعلّمها دائماً بمنظور دفاعي.', code: '' },
+        'xss': { title: 'XSS', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'حقن نص يتصرف ككود في متصفح الزوار.', why: 'من أشهر ثغرات الويب غير المعقم.', example: 'الوقاية عبر تنظيف وتعقيم المدخلات.', next: 'ادرسها مع Burp Suite.', code: '' },
+        'mitm': { title: 'MITM', category: 'الأمن السيبراني', level: 'مفهوم حماية مهم', analogy: 'شخص يتوسط رسالة ويقرأها أو يعدلها.', why: 'يوضح أهمية HTTPS والتشفير.', example: 'تفعيل الشهادات الرقمية والتشفير القوي.', next: 'راجع أساسيات الشبكات والتشفير.', code: '' }
+      };
+
+      const STAGES = [
+        { id: 's1', kicker: 'المرحلة 1', title: 'الأساسيات', heading: 'افهم كيف يفكر الكمبيوتر بدون تعقيد', desc: 'تكسر حاجز الخوف وتفهم المنطق البرمجي البسيط قبل الدخول في أي تخصص.', outcome: 'تفهم أي كود بسيط وتفكر بخطوات منظمة لحل المشكلات.', modules: ['basics-course', 'variables', 'if-else', 'loops', 'logic'] },
+        { id: 's2', kicker: 'المرحلة 2', title: 'أول لغة وأدواتك', heading: 'اكتب برامج حقيقية ونظّم شغلك', desc: 'تبدأ بـ Python السهلة، تحفظ مشاريعك بـ Git & GitHub، وتفهم أساسيات البيانات.', outcome: 'أول مشاريع عملية مرفوعة على GitHub وجاهزة للعرض.', modules: ['python-core', 'python-projects', 'git-versions', 'github-upload', 'arrays'] },
+        { id: 's3', kicker: 'المرحلة 3', title: 'اختر تخصصك', heading: 'ركّز على مسار واحد يناسب شغفك', desc: 'الويب، الموبايل، الذكاء الاصطناعي والبيانات، أو الأمن السيبراني — اختر واحداً وأتقنه.', outcome: 'مشروع متخصص حقيقي يثبت مهارتك عملياً.', modules: ['html', 'react', 'flutter', 'py-data', 'networking'] },
+        { id: 's4', kicker: 'المرحلة 4', title: 'سوق العمل', heading: 'حوّل مهارتك إلى دخل وفرص حقيقية', desc: 'جهّز معرض أعمالك وانطلق للعمل الحر، الشركات الناشئة، شركات البرمجيات والتسويق، أو فرص مصر والخليج.', outcome: 'انتقال واضح من التعلم إلى تقديم قيمة حقيقية للعملاء.', modules: ['searching', 'sorting', 'sql', 'git-team'] }
+      ];
+
+      const TRACKS = [
+        { id: 't-basics', name: 'أساسيات البرمجة', icon: '🔹', tone: 'tone-teal', category: 'beginner', badge: 'ابدأ هنا', level: 'من الصفر التام', plain: 'تفكير منطقي صحيح خطوة بخطوة قبل أي لغة.', outcome: 'تكسر حاجز الخوف نهائياً.', groups: [{ label: 'يشمل:', items: ['basics-course', 'variables', 'if-else', 'loops', 'logic'] }] },
+        { id: 't-python', name: 'Python', icon: '🐍', tone: 'tone-emerald', category: 'beginner', badge: 'أسهل لغة', level: 'مبتدئ ← متعدد الاستخدامات', plain: 'أسهل وأقوى لغة للمبتدئين، وبوابتك للذكاء الاصطناعي والبيانات والويب.', outcome: 'برامج عملية ومشاريع حقيقية.', groups: [{ label: 'مسار Python:', items: ['python-core', 'python-projects', 'python-gateway'] }] },
+        { id: 't-git', name: 'Git & GitHub', icon: '🔥', tone: 'tone-amber', category: 'career', badge: 'مهارة عمل', level: 'ضروري مع كل تخصص', plain: 'حفظ إصدارات المشروع ورفعه وإدارة الأكواد باحتراف داخل فريق.', outcome: 'معرض أعمال موثّق للعملاء.', groups: [{ label: 'يشمل:', items: ['git-versions', 'github-upload', 'git-team'] }] },
+        { id: 't-dsa', name: 'Data Structures & Algorithms', icon: '🧠', tone: 'tone-violet', category: 'career', badge: 'مقابلات العمل', level: 'برمجة احترافية', plain: 'تنظيم البيانات والبحث والترتيب بذكاء لاجتياز المقابلات.', outcome: 'تفكير هندسي أسرع.', groups: [{ label: 'يشمل:', items: ['arrays', 'strings', 'linked-lists', 'trees', 'searching', 'sorting'] }] },
+        { id: 't-web', name: 'تطوير مواقع الويب (Web)', icon: '🌐', tone: 'tone-blue', category: 'apps', badge: 'طلب عالٍ جداً', level: 'Front-End + Back-End', plain: 'بناء واجهات جذابة (Front-End) وخوادم وقواعد بيانات قوية (Back-End).', outcome: 'مواقع كاملة جاهزة للسوق.', groups: [{ label: 'Front-End', items: ['html', 'css', 'javascript', 'bootstrap', 'tailwind', 'react', 'vue', 'angular'] }, { label: 'Back-End', items: ['nodejs', 'express', 'mysql', 'mongodb', 'django'] }] },
+        { id: 't-mobile', name: 'تطوير تطبيقات الموبايل', icon: '📱', tone: 'tone-teal', category: 'apps', badge: 'Android + iPhone', level: 'متوسط • نتائج ملموسة', plain: 'بناء تطبيقات Android و iPhone بكود واحد وخدمات Firebase الجاهزة.', outcome: 'تطبيق موبايل حقيقي.', groups: [{ label: 'يشمل:', items: ['flutter', 'react-native', 'firebase'] }] },
+        { id: 't-ai', name: 'الذكاء الاصطناعي وتحليل البيانات', icon: '🤖', tone: 'tone-amber', category: 'data', badge: 'الأكثر نمواً', level: 'مبني على Python و SQL', plain: 'فهم البيانات وتصويرها وبناء نماذج تعلم آلي وعميق.', outcome: 'تحويل الأرقام إلى قرارات ذكية.', groups: [{ label: 'ستتعلم:', items: ['py-data', 'ml', 'dl', 'dataviz', 'sql'] }] },
+        { id: 't-cyber', name: 'الأمن السيبراني (Cyber Security)', icon: '🛡', tone: 'tone-rose', category: 'security', badge: 'حماية الأنظمة', level: 'يبدأ بالشبكات و Linux', plain: 'حماية المواقع والشبكات بفهم الثغرات وأدوات الفحص القانوني.', outcome: 'أساس دفاعي قوي.', groups: [{ label: 'يشمل:', items: ['networking', 'linux', 'kali', 'nmap', 'wireshark', 'burpsuite', 'sqli', 'xss', 'mitm'] }] }
+      ];
+
+      const PYTHONA_EXAMPLES = [
+        { file: '01_clock.py', cat: 'draw', catLabel: 'رسم', desc: 'ساعة تحليلية بـ Scene + Layer Caching', learn: 'تتعلم كيف ترسم واجهة حية تتحرك بسلاسة مع الحفاظ على الأداء.' },
+        { file: '01_basic_drawing.py', cat: 'draw', catLabel: 'رسم', desc: 'رسم أشكال OpenCV + imshow', learn: 'أول خطوة في التعامل مع الصور ورسم الخطوط والدوائر بالكود.' },
+        { file: '01_mnist_handwriting.py', cat: 'ai', catLabel: 'ذكاء اصطناعي', desc: 'CoreML MNIST للكتابة اليدوية', learn: 'كيف يتعرف الذكاء الاصطناعي على الأرقام المكتوبة بخط اليد مباشرة.' },
+        { file: '02_mp3_player.py', cat: 'audio', catLabel: 'صوت', desc: 'مشغل MP3 بـ pygame.mixer', learn: 'تشغيل وإيقاف والتحكم بالصوتيات داخل تطبيق Python.' },
+        { file: '03_audio_camera.py', cat: 'audio', catLabel: 'صوت', desc: 'صوت + كاميرا تفاعلي بـ scene', learn: 'دمج الكاميرا مع الصوت في تجربة تفاعلية واحدة.' },
+        { file: '03_camera.py', cat: 'ai', catLabel: 'ذكاء اصطناعي', desc: 'كاميرا OpenCV مباشرة', learn: 'قراءة بث الكاميرا المباشر ومعالجة كل إطار برمجياً.' },
+        { file: '03_depth_estimation.py', cat: 'ai', catLabel: 'ذكاء اصطناعي', desc: 'CoreML Depth Anything V2 Small', learn: 'تقدير البُعد والعمق في الصور باستخدام الذكاء الاصطناعي.' },
+        { file: '03_sprite_animation.py', cat: 'draw', catLabel: 'رسم', desc: 'أنيميشن Sprite + أصوات إجرائية', learn: 'أساس صناعة الألعاب ثنائية الأبعاد والتحريك السلس.' },
+        { file: '04_3d.py', cat: 'draw', catLabel: 'رسم', desc: 'Path Tracing بـ Metal Shader', learn: 'كيف تُحسب الإضاءة والانعكاسات ثلاثية الأبعاد على GPU.' },
+        { file: '04_face_detection.py', cat: 'ai', catLabel: 'ذكاء اصطناعي', desc: 'كشف الوجوه Haar Cascade', learn: 'تحديد مواقع الوجوه داخل الصورة أو الكاميرا في الوقت الفعلي.' },
+        { file: '04_particles.py', cat: 'draw', catLabel: 'رسم', desc: 'نظام جزيئات تفاعلي بـ pygame', learn: 'بناء مؤثرات بصرية متفاعلة مع اللمس والماوس.' },
+        { file: '05_camera.py', cat: 'audio', catLabel: 'صوت', desc: 'معاينة كاميرا pygame', learn: 'ربط بث الكاميرا داخل نافذة pygame بسهولة.' },
+        { file: 'device_info.py', cat: 'ui', catLabel: 'واجهات ونظام', desc: 'معلومات الجهاز بـ rubicon-objc', learn: 'الوصول لمعلومات نظام iOS مباشرة من Python.' },
+        { file: 'ml_visualization.py', cat: 'ml', catLabel: 'ML وبيانات', desc: 'KMeans + SVM + PCA + Confusion Matrix', learn: 'رؤية كيف تفكر خوارزميات تعلم الآلة وتصنف البيانات.' },
+        { file: 'notebook_demo.ipynb', cat: 'ml', catLabel: 'ML وبيانات', desc: 'Notebook تفاعلي (KaTeX، HTML، PIL)', learn: 'كتابة شرح + رياضيات + صور + كود في دفتر واحد.' },
+        { file: 'pandas_demo.py', cat: 'ml', catLabel: 'ML وبيانات', desc: 'DataFrame + إحصائيات + groupby', learn: 'أهم أداة لتحليل الجداول والأرقام واستخراج التقارير.' },
+        { file: 'tkinter_demo.py', cat: 'ui', catLabel: 'واجهات ونظام', desc: 'فورم Tkinter بعشر لغات', learn: 'بناء نماذج إدخال مكتبية تدعم تعدد اللغات.' },
+        { file: 'wkwebview_demo.py', cat: 'ui', catLabel: 'واجهات ونظام', desc: 'WKWebView + جسر JS↔Python', learn: 'دمج واجهات الويب (HTML/JS) مع قوة Python في الخلفية.' },
+        { file: 'welcome.md', cat: 'ui', catLabel: 'واجهات ونظام', desc: 'ملف الترحيب الرسمي لمجموعة الأمثلة', learn: 'دليل البداية السريع لتجربة كل الأمثلة بترتيب واضح.' }
+      ];
+
+      const TOOLS = [
+        { id: 'vscode', name: 'Visual Studio Code', cat: 'code', catLabel: 'كتابة الكود', day1: true, role: 'دفتر العمل الأساسي لأغلب المبرمجين.', when: 'ثبّته من اليوم الأول.', analogy: 'مثل Word لكن مخصص للبرمجة ويكتشف الأخطاء.' },
+        { id: 'sublime', name: 'Sublime Text', cat: 'code', catLabel: 'كتابة الكود', day1: false, role: 'محرر نصوص سريع جداً وخفيف.', when: 'ممتاز للأجهزة البسيطة والفتح السريع.', analogy: 'مفكرة سريعة تفتح في لحظة.' },
+        { id: 'gh-desktop', name: 'GitHub Desktop', cat: 'projects', catLabel: 'إدارة المشاريع', day1: true, role: 'واجهة مرئية سهلة لـ Git و GitHub.', when: 'ممتاز كمبتدئ قبل حفظ أوامر الطرفية.', analogy: 'يحوّل أوامر Git لأزرار واضحة.' },
+        { id: 'nodejs-tool', name: 'Node.js', cat: 'apps', catLabel: 'تطبيقات واختبار', day1: false, role: 'تشغيل JavaScript للخوادم وأدوات الويب.', when: 'عند دخول تطوير الويب الحديث.', analogy: 'محرك تطبيقات JavaScript خارج المتصفح.' },
+        { id: 'postman', name: 'Postman', cat: 'apps', catLabel: 'تطبيقات واختبار', day1: false, role: 'اختبار روابط الـ API.', when: 'عند بناء Back-End أو ربط تطبيق جوال.', analogy: 'جهاز فحص للطلب والرد قبل الربط بالواجهة.' },
+        { id: 'android-studio', name: 'Android Studio', cat: 'apps', catLabel: 'تطبيقات واختبار', day1: false, role: 'تشغيل محاكي Android وبناء التطبيقات.', when: 'عند بدء مسار الموبايل.', analogy: 'هاتف افتراضي على جهازك لتجربة تطبيقك.' },
+        { id: 'python-tool', name: 'Python', cat: 'code', catLabel: 'كتابة الكود', day1: true, role: 'تشغيل برامج بايثون على جهازك.', when: 'من أول أسبوع في المسار.', analogy: 'المترجم الذي ينفذ كود Python.' },
+        { id: 'pycharm', name: 'PyCharm', cat: 'code', catLabel: 'كتابة الكود', day1: false, role: 'بيئة متكاملة لمشاريع Python الكبيرة.', when: 'عند التعمق في Django أو AI.', analogy: 'استوديو متكامل جاهز لبايثون.' },
+        { id: 'adobe-xd', name: 'Adobe XD', cat: 'design', catLabel: 'تصميم', day1: false, role: 'تصميم شكل الواجهة قبل البرمجة.', when: 'عند التخطيط لمشروع أو عرض نموذج للعميل.', analogy: 'المخطط الهندسي قبل البناء.' },
+        { id: 'kali-tool', name: 'Kali Linux', cat: 'security', catLabel: 'أمن سيبراني', day1: false, role: 'نظام أدوات فحص الأمان.', when: 'بعد الشبكات و Linux في مختبرات قانونية.', analogy: 'صندوق عدة متخصص لفحص الحماية.' },
+        { id: 'wireshark-tool', name: 'Wireshark', cat: 'security', catLabel: 'أمن سيبراني', day1: false, role: 'تحليل حركة البيانات في الشبكة.', when: 'أثناء تعلم Networking والأمان.', analogy: 'ميكروسكوب لحزم البيانات.' },
+        { id: 'nmap-tool', name: 'Nmap', cat: 'security', catLabel: 'أمن سيبراني', day1: false, role: 'استكشاف الشبكة والمنافذ المفتوحة.', when: 'للمختبرات التدريبية المصرح بها فقط.', analogy: 'قائمة فحص لأبواب الشبكة.' }
+      ];
+
+      const CAREERS = [
+        { id: 'freelancing', title: 'Freelancing (العمل الحر)', short: 'دخل مرن من مشاريع عملاء', summary: 'تنفيذ مواقع وتطبيقات وتحليلات بيانات لعملاء مباشرة.', tracks: ['الويب', 'الموبايل', 'Python & SQL', 'GitHub'], tips: ['اعرض 2–3 مشاريع حقيقية واضحة.', 'اشرح للعميل الفائدة بكلام بسيط قبل التقنية.', 'ابدأ بمشاريع صغيرة وابنِ تقييماتك.'] },
+        { id: 'software-co', title: 'شركات البرمجيات', short: 'فريق هندسي وخبرة قوية', summary: 'العمل ضمن فرق منظمة على أنظمة كبيرة ومعايير جودة احترافية.', tracks: ['أساسيات البرمجة', 'Git & GitHub', 'DSA', 'التخصص'], tips: ['Git و DSA يصنعان الفارق في المقابلة.', 'أتقن تخصصاً واحداً بعمق.'] },
+        { id: 'marketing-co', title: 'شركات التسويق', short: 'صفحات هبوط + تحليل بيانات', summary: 'بناء واجهات سريعة جذابة وتحليل أداء الحملات الإعلانية.', tracks: ['HTML/CSS/JS', 'Tailwind/Bootstrap', 'Python Data Viz'], tips: ['سرعة الصفحة وتجاوب الموبايل أولوية.', 'عرض النتائج برسوم بيانية واضحة ميزة قوية.'] },
+        { id: 'startups', title: 'الشركات الناشئة (Startups)', short: 'نمو سريع وإبداع', summary: 'المشاركة في بناء منتجات جديدة من البداية بسرعة ومرونة.', tracks: ['React + Node/Django', 'Flutter + Firebase', 'AI & Data'], tips: ['إنجاز مشروع شغال أهم من كثرة الشهادات.'] },
+        { id: 'egypt-gulf', title: 'فرص مصر ودول الخليج', short: 'سوق نشط عن بُعد وحضوري', summary: 'طلب مستمر على مطوري الويب والموبايل والبيانات والأمن السيبراني.', tracks: ['كل مسارات المكتبة + معرض أعمال'], tips: ['اربط سيرتك الذاتية بروابط حقيقية على GitHub.'] }
+      ];
+
+      const QUIZ_QUESTIONS = [
+        { q: '1. أي شيء يشدّك أكثر في مشروعك الأول؟', options: [ { label: 'موقع أو متجر أنيق يتفاعل معه الناس فوراً', score: { web: 3 } }, { label: 'تطبيق على Android و iPhone', score: { mobile: 3 } }, { label: 'ذكاء اصطناعي وتحليل بيانات وتوقعات', score: { ai: 3 } }, { label: 'حماية الشبكات والمواقع من الاختراق', score: { cyber: 3 } } ] },
+        { q: '2. ما مستواك الحالي؟', options: [ { label: 'صفر تماماً', score: { beginnerBoost: 2 } }, { label: 'أعرف قليلاً وأتشتّت بين الكورسات', score: { beginnerBoost: 1 } }, { label: 'جاهز لاختيار تخصص واضح', score: { proBoost: 1 } } ] },
+        { q: '3. ما هدفك القادم؟', options: [ { label: 'العمل الحر (Freelancing)', score: { web: 2, mobile: 2 } }, { label: 'وظيفة في شركة أو Startup', score: { web: 1, mobile: 1, ai: 1, cyber: 1 } }, { label: 'مجال عالي النمو مستقبلاً', score: { ai: 2, cyber: 2 } } ] }
+      ];
+
+      const QUIZ_RECS = {
+        web: { title: 'مسارك الأنسب: تطوير مواقع الويب', desc: 'أسرع طريق لتشوف نتيجة بصرية ملموسة وتبدأ العمل الحر أو الشركات.', items: ['basics-course', 'html', 'css', 'javascript', 'tailwind', 'react', 'github-upload'] },
+        mobile: { title: 'مسارك الأنسب: تطوير تطبيقات الموبايل', desc: 'تبني تطبيقات حقيقية تعمل على Android و iPhone.', items: ['basics-course', 'variables', 'flutter', 'firebase', 'github-upload'] },
+        ai: { title: 'مسارك الأنسب: الذكاء الاصطناعي والبيانات', desc: 'تبدأ بـ Python السهلة وتبني عليها SQL وتصوير البيانات و ML.', items: ['basics-course', 'python-core', 'py-data', 'sql', 'dataviz', 'ml'] },
+        cyber: { title: 'مسارك الأنسب: الأمن السيبراني', desc: 'تبدأ بالشبكات و Linux ثم أدوات الفحص الدفاعي القانونية.', items: ['basics-course', 'networking', 'linux', 'wireshark', 'nmap', 'burpsuite'] }
+      };
+
+      const STORAGE_KEY = 'bw_school_unified_v3_2';
+      const THEME_KEY = 'bw_school_theme';
+      let planItems = loadJson(STORAGE_KEY, []);
+      let activeStageId = STAGES[0].id;
+      let activeTrackFilter = 'all';
+      let trackQuery = '';
+      let activePyFilter = 'all';
+      let activeToolFilter = 'all';
+      let activeCareerId = CAREERS[0].id;
+      let quizStep = 0;
+      let quizAnswers = [];
+      let toastTimer = null;
+
+      function loadJson(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
+      }
+      function saveJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+      }
+      function escapeHtml(s) {
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+      }
+
+      // Theme
+      const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+      if (savedTheme === 'dark') {
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeToggle').textContent = '☀️';
+      }
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.getElementById('themeToggle').textContent = isDark ? '☀️' : '🌙';
+        try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
+      });
+
+      function isInPlan(id) { return planItems.some((i) => i.id === id); }
+      function updatePlanBadge() { document.getElementById('planCount').textContent = String(planItems.length); }
+
+      function togglePlanItem(id) {
+        const entry = GLOSSARY[id];
+        if (!entry) return;
+        const idx = planItems.findIndex((i) => i.id === id);
+        if (idx >= 0) { planItems.splice(idx, 1); showToast('تمت الإزالة من خطتك'); }
+        else { planItems.push({ id, title: entry.title, category: entry.category, done: false }); showToast('تمت الإضافة إلى خطتك ✓'); }
+        saveJson(STORAGE_KEY, planItems);
+        updatePlanBadge();
+        renderTracks();
+        renderPlanDrawer();
+      }
+
+      function addMultipleToPlan(ids) {
+        let added = 0;
+        ids.forEach((id) => {
+          if (GLOSSARY[id] && !isInPlan(id)) {
+            planItems.push({ id, title: GLOSSARY[id].title, category: GLOSSARY[id].category, done: false });
+            added += 1;
+          }
+        });
+        saveJson(STORAGE_KEY, planItems);
+        updatePlanBadge();
+        renderTracks();
+        renderPlanDrawer();
+        showToast(added > 0 ? `تمت إضافة ${added} عناصر إلى خطتك ✓` : 'العناصر موجودة في خطتك بالفعل');
+      }
+
+      function renderMiniJourney() {
+        const wrap = document.getElementById('miniJourney');
+        const explain = document.getElementById('compassExplain');
+        wrap.innerHTML = STAGES.map((st, i) => `
+          <button type="button" class="mini-step ${st.id === activeStageId ? 'active' : ''}" data-stage="${st.id}">
+            <span class="step-num">${i + 1}</span>
+            <span><span class="mini-step-title">${escapeHtml(st.title)}</span><span class="mini-step-sub">${escapeHtml(st.heading)}</span></span>
+            <span aria-hidden="true" style="color:var(--accent); font-weight:800;">←</span>
+          </button>
+        `).join('');
+        const current = STAGES.find((s) => s.id === activeStageId) || STAGES[0];
+        explain.innerHTML = `<strong>ماذا يحدث في «${escapeHtml(current.title)}»؟</strong> ${escapeHtml(current.outcome)}`;
+        wrap.querySelectorAll('.mini-step').forEach((b) => b.addEventListener('click', () => {
+          activeStageId = b.dataset.stage;
+          renderMiniJourney();
+          renderRoadmap();
+        }));
+      }
+
+      function renderRoadmap() {
+        const tabs = document.getElementById('stageTabs');
+        const body = document.getElementById('stageBody');
+        tabs.innerHTML = STAGES.map((st) => `
+          <button type="button" class="stage-tab ${st.id === activeStageId ? 'active' : ''}" data-stage="${st.id}">
+            <span class="stage-tab-kicker">${escapeHtml(st.kicker)}</span>
+            <span class="stage-tab-title">${escapeHtml(st.title)}</span>
+          </button>
+        `).join('');
+        const st = STAGES.find((s) => s.id === activeStageId) || STAGES[0];
+        body.innerHTML = `
+          <div class="stage-summary">
+            <h3>${escapeHtml(st.kicker)}: ${escapeHtml(st.heading)}</h3>
+            <p>${escapeHtml(st.desc)}</p>
+            <div class="stage-outcome"><span>🎯</span><div><strong>النتيجة لك:</strong> ${escapeHtml(st.outcome)}</div></div>
+            <button type="button" class="btn btn-primary" id="addStageBtn" style="margin-top:0.95rem;">أضف هذه المرحلة إلى خطتي</button>
+          </div>
+          <div class="stage-modules">
+            ${st.modules.map((id) => {
+              const g = GLOSSARY[id];
+              return g ? `<button type="button" class="stage-module-btn" data-glossary="${id}"><span><span class="stage-module-title">${escapeHtml(g.title)}</span><span class="stage-module-desc">${escapeHtml(g.analogy)}</span></span><span class="pill-soft">افهمه</span></button>` : '';
+            }).join('')}
+          </div>
+        `;
+        tabs.querySelectorAll('.stage-tab').forEach((b) => b.addEventListener('click', () => { activeStageId = b.dataset.stage; renderMiniJourney(); renderRoadmap(); }));
+        document.getElementById('addStageBtn').addEventListener('click', () => addMultipleToPlan(st.modules));
+        body.querySelectorAll('[data-glossary]').forEach((b) => b.addEventListener('click', () => openExplainModal(b.dataset.glossary)));
+      }
+
+      const TRACK_FILTERS = [
+        { id: 'all', label: 'الكل (8)' }, { id: 'beginner', label: 'للمبتدئين' },
+        { id: 'apps', label: 'الويب والموبايل' }, { id: 'data', label: 'بيانات و AI' },
+        { id: 'security', label: 'أمن سيبراني' }, { id: 'career', label: 'أدوات ومقابلات' }
+      ];
+
+      function renderTrackFilters() {
+        const wrap = document.getElementById('trackFilters');
+        wrap.innerHTML = TRACK_FILTERS.map((f) => `<button type="button" class="filter-pill ${activeTrackFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${escapeHtml(f.label)}</button>`).join('');
+        wrap.querySelectorAll('.filter-pill').forEach((b) => b.addEventListener('click', () => { activeTrackFilter = b.dataset.filter; renderTrackFilters(); renderTracks(); }));
+      }
+
+      function renderTracks() {
+        const grid = document.getElementById('tracksGrid');
+        const q = trackQuery.trim().toLowerCase();
+        const filtered = TRACKS.filter((t) => {
+          if (activeTrackFilter !== 'all' && t.category !== activeTrackFilter) return false;
+          if (!q) return true;
+          const hay = [t.name, t.plain, t.outcome, ...t.groups.flatMap((g) => g.items.map((id) => GLOSSARY[id] ? `${GLOSSARY[id].title} ${GLOSSARY[id].analogy}` : id))].join(' ').toLowerCase();
+          return hay.includes(q);
+        });
+        if (!filtered.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; background:var(--surface); border:1px dashed var(--border-strong); border-radius:16px; color:var(--muted);">لا توجد نتيجة مطابقة. جرّب كلمة أخرى أو اضغط «الكل».</div>`;
+          return;
+        }
+        grid.innerHTML = filtered.map((t) => `
+          <article class="track-card">
+            <div class="track-top">
+              <div class="track-title-group">
+                <span class="track-icon ${t.tone}">${t.icon}</span>
+                <div><h3 class="track-name">${escapeHtml(t.name)}</h3><span class="track-level">${escapeHtml(t.level)}</span></div>
+              </div>
+              <span class="track-badge ${t.tone}">${escapeHtml(t.badge)}</span>
+            </div>
+            <p class="track-plain">${escapeHtml(t.plain)}</p>
+            ${t.groups.map((g) => `
+              <div>
+                <span class="track-sublabel">${escapeHtml(g.label)}</span>
+                <div class="chip-list">
+                  ${g.items.map((id) => GLOSSARY[id] ? `<button type="button" class="topic-chip ${isInPlan(id) ? 'in-plan' : ''}" data-glossary="${id}"><span>${escapeHtml(GLOSSARY[id].title)}</span><span>${isInPlan(id) ? '✓' : '؟'}</span></button>` : '').join('')}
+                </div>
+              </div>
+            `).join('')}
+            <div class="track-footer">
+              <span class="track-outcome">🎯 ${escapeHtml(t.outcome)}</span>
+              <button type="button" class="track-action-btn" data-add-track="${t.id}">+ أضف المسار</button>
+            </div>
+          </article>
+        `).join('');
+        grid.querySelectorAll('[data-glossary]').forEach((b) => b.addEventListener('click', () => openExplainModal(b.dataset.glossary)));
+        grid.querySelectorAll('[data-add-track]').forEach((b) => b.addEventListener('click', () => {
+          const t = TRACKS.find((x) => x.id === b.dataset.addTrack);
+          if (!t) return;
+          const items = t.groups.flatMap((g) => g.items);
+          if (items.length > 4) {
+            document.getElementById('explainCategory').textContent = 'تأكيد إضافة مسار كامل';
+            document.getElementById('explainTitle').textContent = t.title;
+            document.getElementById('explainContent').innerHTML = `
+              <div class="explain-block">
+                <p style="line-height:1.8;">سيتم إضافة <strong>${items.length} عنصراً</strong> من هذا المسار دفعة واحدة إلى خطتك الشخصية. يمكنك المتابعة أو اختيار عناصر محددة يدوياً بالضغط على كل مهارة.</p>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="btn btn-primary" id="confirmBulkAddBtn" style="flex:1;">إضافة الكل (${items.length})</button>
+                <button type="button" class="btn btn-ghost" id="cancelBulkAddBtn">إلغاء</button>
+              </div>
+            `;
+            document.getElementById('confirmBulkAddBtn').addEventListener('click', () => {
+              addMultipleToPlan(items);
+              document.getElementById('explainOverlay').classList.remove('open');
+            });
+            document.getElementById('cancelBulkAddBtn').addEventListener('click', () => {
+              document.getElementById('explainOverlay').classList.remove('open');
+            });
+            document.getElementById('explainOverlay').classList.add('open');
+            return;
+          }
+          addMultipleToPlan(items);
+        }));
+      }
+
+      const PY_FILTERS = [
+        { id: 'all', label: 'الكل (19)' }, { id: 'ai', label: 'ذكاء اصطناعي' },
+        { id: 'draw', label: 'رسم و 3D' }, { id: 'ml', label: 'ML وبيانات' },
+        { id: 'audio', label: 'صوت وكاميرا' }, { id: 'ui', label: 'واجهات ونظام' }
+      ];
+
+      function renderPyFilters() {
+        const wrap = document.getElementById('pyFilters');
+        wrap.innerHTML = PY_FILTERS.map((f) => `<button type="button" class="filter-pill ${activePyFilter === f.id ? 'active' : ''}" data-py="${f.id}">${escapeHtml(f.label)}</button>`).join('');
+        wrap.querySelectorAll('.filter-pill').forEach((b) => b.addEventListener('click', () => { activePyFilter = b.dataset.py; renderPyFilters(); renderPythona(); }));
+      }
+
+      function renderPythona() {
+        const grid = document.getElementById('pyGrid');
+        const list = PYTHONA_EXAMPLES.filter((p) => activePyFilter === 'all' || p.cat === activePyFilter);
+        grid.innerHTML = list.map((p, idx) => `
+          <button type="button" class="py-card" data-py-file="${escapeHtml(p.file)}">
+            <div class="py-head">
+              <span class="py-file">${escapeHtml(p.file)}</span>
+              <span class="py-cat">${escapeHtml(p.catLabel)}</span>
+            </div>
+            <div class="py-desc">${escapeHtml(p.desc)}</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-py-file]').forEach((b) => b.addEventListener('click', () => openPythonaModal(b.dataset.pyFile)));
+      }
+
+      const TOOL_FILTERS = [
+        { id: 'all', label: 'الكل (12)' }, { id: 'day1', label: 'ابدأ بها اليوم' },
+        { id: 'code', label: 'كتابة الكود' }, { id: 'apps', label: 'تطبيقات واختبار API' }, { id: 'security', label: 'أمن سيبراني' }
+      ];
+
+      function renderToolFilters() {
+        const wrap = document.getElementById('toolFilters');
+        wrap.innerHTML = TOOL_FILTERS.map((f) => `<button type="button" class="filter-pill ${activeToolFilter === f.id ? 'active' : ''}" data-tf="${f.id}">${escapeHtml(f.label)}</button>`).join('');
+        wrap.querySelectorAll('.filter-pill').forEach((b) => b.addEventListener('click', () => { activeToolFilter = b.dataset.tf; renderToolFilters(); renderTools(); }));
+      }
+
+      function renderTools() {
+        const grid = document.getElementById('toolsGrid');
+        const filtered = TOOLS.filter((t) => activeToolFilter === 'all' ? true : (activeToolFilter === 'day1' ? t.day1 : t.cat === activeToolFilter));
+        grid.innerHTML = filtered.map((t) => `
+          <button type="button" class="tool-card" data-tool="${t.id}">
+            <div class="tool-head"><span class="tool-name">${escapeHtml(t.name)}</span><span class="tool-tag ${t.day1 ? 'day1' : ''}">${t.day1 ? 'ابدأ بها' : escapeHtml(t.catLabel)}</span></div>
+            <p class="tool-role">${escapeHtml(t.role)}</p>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => openToolModal(b.dataset.tool)));
+      }
+
+      function renderCareers() {
+        const list = document.getElementById('careerList');
+        const detail = document.getElementById('careerDetail');
+        list.innerHTML = CAREERS.map((c) => `
+          <button type="button" class="career-item ${c.id === activeCareerId ? 'active' : ''}" data-career="${c.id}">
+            <span><strong>${escapeHtml(c.title)}</strong><span>${escapeHtml(c.short)}</span></span><span>←</span>
+          </button>
+        `).join('');
+        const cur = CAREERS.find((c) => c.id === activeCareerId) || CAREERS[0];
+        detail.innerHTML = `
+          <div><span class="pill-soft" style="margin-bottom:0.4rem; display:inline-block;">فرصة عمل</span><h3>${escapeHtml(cur.title)}</h3></div>
+          <p>${escapeHtml(cur.summary)}</p>
+          <div class="chip-list">${cur.tracks.map((tr) => `<span class="meta-chip" style="background:var(--surface); border:1px solid var(--border);">${escapeHtml(tr)}</span>`).join('')}</div>
+          <ul class="career-bullets">${cur.tips.map((tip) => `<li><span style="color:var(--accent); font-weight:800;">✓</span><span>${escapeHtml(tip)}</span></li>`).join('')}</ul>
+        `;
+        list.querySelectorAll('[data-career]').forEach((b) => b.addEventListener('click', () => { activeCareerId = b.dataset.career; renderCareers(); }));
+      }
+
+      function renderQuiz() {
+        const box = document.getElementById('quizBox');
+        if (quizStep >= QUIZ_QUESTIONS.length) {
+          const totals = { web: 0, mobile: 0, ai: 0, cyber: 0 };
+          let beginnerScore = 0;
+          quizAnswers.forEach((ansIdx, qIdx) => {
+            const opt = QUIZ_QUESTIONS[qIdx].options[ansIdx];
+            if (!opt) return;
+            Object.entries(opt.score).forEach(([k, v]) => { if (k === 'beginnerBoost') beginnerScore += v; else if (k in totals) totals[k] += v; });
+          });
+          const isBeg = beginnerScore >= 2;
+          const winner = Object.entries(totals).sort((a, b) => b[1] - a[1])[0][0] || 'web';
+          const rec = QUIZ_RECS[winner];
+          box.innerHTML = `
+            <div class="quiz-result-card">
+              <span class="pill-soft" style="margin-bottom:0.45rem; display:inline-block;">توصيتنا جاهزة</span>
+              <h3>${escapeHtml(rec.title)}</h3>
+              <p>${escapeHtml(rec.desc)}</p>
+              ${isBeg ? '<p style="font-size:0.82rem; color:#92400e; background:#fef3c7; padding:0.5rem 0.7rem; border-radius:9px;">أضفنا لك خطوة من أساسيات البرمجة لأنك تبدأ من الصفر.</p>' : ''}
+              <div class="chip-list" style="margin-bottom:0.95rem;">${rec.items.map((id) => `<span class="meta-chip" style="background:#ccfbf1; color:#115e59;">${escapeHtml(GLOSSARY[id].title)}</span>`).join('')}</div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary" id="applyQuizBtn">أضف لخطتي</button>
+                <button type="button" class="btn btn-secondary" id="restartQuizBtn">إعادة الاختبار</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('applyQuizBtn').addEventListener('click', () => { addMultipleToPlan(rec.items); openPlanDrawer(); });
+          document.getElementById('restartQuizBtn').addEventListener('click', () => { quizStep = 0; quizAnswers = []; renderQuiz(); });
+          return;
+        }
+        const qObj = QUIZ_QUESTIONS[quizStep];
+        const sel = quizAnswers[quizStep];
+        box.innerHTML = `
+          <div style="font-size:0.78rem; opacity:0.85; margin-bottom:0.35rem;">السؤال ${quizStep + 1} من ${QUIZ_QUESTIONS.length}</div>
+          <div class="quiz-q">${escapeHtml(qObj.q)}</div>
+          <div class="quiz-options">${qObj.options.map((o, i) => `<button type="button" class="quiz-opt ${sel === i ? 'selected' : ''}" data-opt="${i}">${escapeHtml(o.label)}</button>`).join('')}</div>
+          <div class="quiz-nav">
+            <button type="button" class="btn btn-ghost" id="qPrev" style="color:#fff; border-color:rgba(255,255,255,0.3);" ${quizStep === 0 ? 'disabled' : ''}>السابق</button>
+            <button type="button" class="btn btn-primary" id="qNext" style="background:#2dd4bf; color:#0f172a;" ${sel === undefined ? 'disabled' : ''}>${quizStep === QUIZ_QUESTIONS.length - 1 ? 'اعرض مساري' : 'التالي'}</button>
+          </div>
+        `;
+        box.querySelectorAll('.quiz-opt').forEach((b) => b.addEventListener('click', () => { quizAnswers[quizStep] = Number(b.dataset.opt); renderQuiz(); }));
+        document.getElementById('qPrev').addEventListener('click', () => { if (quizStep > 0) { quizStep -= 1; renderQuiz(); } });
+        document.getElementById('qNext').addEventListener('click', () => { if (quizAnswers[quizStep] !== undefined) { quizStep += 1; renderQuiz(); } });
+      }
+
+      function openExplainModal(id) {
+        const g = GLOSSARY[id];
+        if (!g) return;
+        document.getElementById('explainCategory').textContent = g.category;
+        document.getElementById('explainTitle').textContent = g.title;
+        const added = isInPlan(id);
+        document.getElementById('explainContent').innerHTML = `
+          <div class="meta-row"><span class="meta-chip">المستوى: ${escapeHtml(g.level)}</span></div>
+          <div class="explain-block"><h4>بكلام بسيط (تشبيه)</h4><p>${escapeHtml(g.analogy)}</p></div>
+          <div class="explain-block"><h4>ليش تحتاجه؟</h4><p>${escapeHtml(g.why)}</p></div>
+          <div class="explain-block"><h4>مثال عملي</h4><p>${escapeHtml(g.example)}</p>${g.code ? `<pre class="code-sample">${escapeHtml(g.code)}</pre>` : ''}</div>
+          <div class="explain-block" style="background:var(--surface-tint); border-color:var(--accent-soft);"><h4>الخطوة التالية</h4><p>${escapeHtml(g.next)}</p></div>
+          <div class="modal-actions">
+            <button type="button" class="btn ${added ? 'btn-secondary' : 'btn-primary'}" id="modalTogglePlan" style="flex:1;">${added ? 'مضاف في خطتك ✓ (اضغط للإزالة)' : '+ أضف إلى خطتي'}</button>
+            <button type="button" class="btn btn-ghost" id="modalCloseBtn">رجوع</button>
+          </div>
+        `;
+        const toggleBtn = document.getElementById('modalTogglePlan');
+        _lastFocused = document.activeElement;
+        document.getElementById('explainOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => { const b = document.getElementById('modalCloseBtn'); if (b) b.focus(); }, 30);
+        toggleBtn.addEventListener('click', () => {
+          togglePlanItem(id);
+          const nowAdded = isInPlan(id);
+          toggleBtn.className = `btn ${nowAdded ? 'btn-secondary' : 'btn-primary'}`;
+          toggleBtn.textContent = nowAdded ? 'مضاف في خطتك ✓ (اضغط للإزالة)' : '+ أضف إلى خطتي';
+        });
+        document.getElementById('modalCloseBtn').addEventListener('click', closeExplainModal);
+      }
+
+      function openToolModal(id) {
+        const t = TOOLS.find((x) => x.id === id);
+        if (!t) return;
+        document.getElementById('explainCategory').textContent = `أداة / برنامج • ${t.catLabel}`;
+        document.getElementById('explainTitle').textContent = t.name;
+        document.getElementById('explainContent').innerHTML = `
+          <div class="meta-row"><span class="meta-chip">${t.day1 ? 'ابدأ بها من اليوم الأول' : 'تحتاجها عند التخصص'}</span></div>
+          <div class="explain-block"><h4>بكلام بسيط</h4><p>${escapeHtml(t.analogy)}</p></div>
+          <div class="explain-block"><h4>وظيفتها</h4><p>${escapeHtml(t.role)}</p></div>
+          <div class="explain-block" style="background:var(--surface-tint);"><h4>متى تستخدمها؟</h4><p>${escapeHtml(t.when)}</p></div>
+          <div class="modal-actions"><button type="button" class="btn btn-primary" id="modalCloseTool" style="flex:1;">فهمت</button></div>
+        `;
+        document.getElementById('explainOverlay').classList.add('open');
+        document.getElementById('modalCloseTool').addEventListener('click', closeExplainModal);
+      }
+
+      function openPythonaModal(file) {
+        const p = PYTHONA_EXAMPLES.find((x) => x.file === file);
+        if (!p) return;
+        document.getElementById('explainCategory').textContent = `مختبر Pythona • ${p.catLabel}`;
+        document.getElementById('explainTitle').textContent = p.file;
+        document.getElementById('explainContent').innerHTML = `
+          <div class="meta-row"><span class="meta-chip">Python 3.15 · iOS/iPadOS</span></div>
+          <div class="explain-block"><h4>فكرة المثال</h4><p>${escapeHtml(p.desc)}</p></div>
+          <div class="explain-block" style="background:var(--surface-tint);"><h4>ماذا ستتعلم منه؟</h4><p>${escapeHtml(p.learn)}</p></div>
+          <div class="modal-actions"><button type="button" class="btn btn-primary" id="modalClosePy" style="flex:1;">إغلاق</button></div>
+        `;
+        document.getElementById('explainOverlay').classList.add('open');
+        document.getElementById('modalClosePy').addEventListener('click', closeExplainModal);
+      }
+
+      let _lastFocused = null;
+      const FOCUSABLE_SEL = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+      function trapFocus(container, e) {
+        if (!container || e.key !== 'Tab') return;
+        const nodes = Array.from(container.querySelectorAll(FOCUSABLE_SEL)).filter((n) => !n.disabled && n.offsetParent !== null);
+        if (!nodes.length) return;
+        const first = nodes[0];
+        const last = nodes[nodes.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+
+      document.getElementById('explainOverlay').addEventListener('keydown', (e) => trapFocus(document.querySelector('#explainOverlay .modal'), e));
+      document.getElementById('planOverlay').addEventListener('keydown', (e) => trapFocus(document.querySelector('#planOverlay .drawer'), e));
+
+      function closeExplainModal() {
+        document.getElementById('explainOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+        if (_lastFocused && typeof _lastFocused.focus === 'function') _lastFocused.focus();
+      }
+      function openPlanDrawer() {
+        _lastFocused = document.activeElement;
+        renderPlanDrawer();
+        document.getElementById('planOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => { const b = document.getElementById('closePlanBtn'); if (b) b.focus(); }, 30);
+      }
+      function closePlanDrawer() {
+        document.getElementById('planOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+        if (_lastFocused && typeof _lastFocused.focus === 'function') _lastFocused.focus();
+      }
+
+      function updatePlanProgressUI() {
+        const total = planItems.length;
+        const done = planItems.filter((i) => i.done).length;
+        document.getElementById('planProgressLabel').textContent = `${done} من ${total}`;
+        document.getElementById('planProgressFill').style.width = `${total ? Math.round((done / total) * 100) : 0}%`;
+      }
+
+      function renderPlanDrawer() {
+        const list = document.getElementById('planList');
+        updatePlanProgressUI();
+        if (!planItems.length) {
+          list.dataset.signature = '';
+          list.innerHTML = `<div style="text-align:center; padding:2rem 1rem; color:var(--muted);">خطتك فارغة حالياً — اضغط على أي مصطلح لإضافته هنا.</div>`;
+          return;
+        }
+        const signature = planItems.map((i) => i.id).join('|');
+        if (list.dataset.signature === signature) {
+          planItems.forEach((i) => {
+            const row = list.querySelector(`[data-row="${i.id}"]`);
+            if (row) {
+              row.classList.toggle('done', !!i.done);
+              const cb = row.querySelector('[data-chk]');
+              if (cb) cb.checked = !!i.done;
+            }
+          });
+          return;
+        }
+        list.dataset.signature = signature;
+        list.innerHTML = planItems.map((i) => `
+          <div class="plan-row ${i.done ? 'done' : ''}" data-row="${escapeHtml(i.id)}">
+            <input type="checkbox" class="plan-check" data-chk="${escapeHtml(i.id)}" ${i.done ? 'checked' : ''} />
+            <div><span class="plan-row-title">${escapeHtml(i.title)}</span><span class="plan-row-cat">${escapeHtml(i.category)}</span></div>
+            <button type="button" class="remove-btn" data-rm="${escapeHtml(i.id)}">حذف</button>
+          </div>
+        `).join('');
+        list.querySelectorAll('[data-chk]').forEach((cb) => cb.addEventListener('change', () => {
+          const item = planItems.find((x) => x.id === cb.dataset.chk);
+          if (!item) return;
+          item.done = cb.checked;
+          const row = cb.closest('.plan-row');
+          if (row) row.classList.toggle('done', item.done);
+          saveJson(STORAGE_KEY, planItems);
+          updatePlanProgressUI();
+        }));
+        list.querySelectorAll('[data-rm]').forEach((b) => b.addEventListener('click', () => {
+          planItems = planItems.filter((x) => x.id !== b.dataset.rm);
+          saveJson(STORAGE_KEY, planItems);
+          updatePlanBadge();
+          renderTracks();
+          renderPlanDrawer();
+        }));
+      }
+
+      function copyPlan() {
+        if (!planItems.length) { showToast('أضف عناصر إلى خطتك أولاً'); return; }
+        const text = ['خطتي في مكتبة البرمجة الشاملة (BLACK-K92N.WOLF):', ...planItems.map((i, idx) => `${idx + 1}. [${i.done ? '✓' : ' '}] ${i.title}`)].join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('تم نسخ خطتك ✓')).catch(() => fallbackCopy(text));
+        } else fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('تم نسخ خطتك ✓'); } catch { showToast('تعذّر النسخ'); }
+        document.body.removeChild(ta);
+      }
+
+      // Events
+      document.getElementById('openPlanBtn').addEventListener('click', openPlanDrawer);
+      document.getElementById('closePlanBtn').addEventListener('click', closePlanDrawer);
+      document.getElementById('closeExplainBtn').addEventListener('click', closeExplainModal);
+      document.getElementById('copyPlanBtn').addEventListener('click', copyPlan);
+      document.getElementById('clearPlanBtn').addEventListener('click', () => { planItems = []; saveJson(STORAGE_KEY, planItems); updatePlanBadge(); renderTracks(); renderPlanDrawer(); showToast('تم مسح الخطة'); });
+      document.getElementById('explainOverlay').addEventListener('click', (e) => { if (e.target.id === 'explainOverlay') closeExplainModal(); });
+      document.getElementById('planOverlay').addEventListener('click', (e) => { if (e.target.id === 'planOverlay') closePlanDrawer(); });
+      document.getElementById('trackSearch').addEventListener('input', (e) => { trackQuery = e.target.value; renderTracks(); });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      menuToggle.addEventListener('click', () => {
+        const open = mobileMenu.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+      });
+      mobileMenu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { mobileMenu.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); }));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeExplainModal(); closePlanDrawer(); } });
+
+      // Dynamic Year
+      document.getElementById('currentYear').textContent = String(new Date().getFullYear());
+
+      // Init
+      updatePlanBadge();
+      renderMiniJourney();
+      renderRoadmap();
+      renderTrackFilters();
+      renderTracks();
+      renderPyFilters();
+      renderPythona();
+      renderToolFilters();
+      renderTools();
+      renderCareers();
+      renderQuiz();
+      renderPlanDrawer();
+
+      function openStudentPortalModal() {
+        document.getElementById('explainCategory').textContent = 'بوابة المدرسة · v3.9.1 Lite';
+        document.getElementById('explainTitle').textContent = '🎓 دخول الطلاب (BLACKWOLF)';
+        document.getElementById('explainContent').innerHTML = `
+          <div class="explain-block">
+            <p style="line-height:1.7;">هذه النسخة تعمل بدون إنترنت كصفحة عرض عامة. عند ربطها بخادم <strong>FastAPI v3.9.1</strong> يرتبط هذا الزر مباشرةً بمسار <span class="ltr">/login</span> المحمي بمحدد المعدّل ورموز الدعوة.</p>
+          </div>
+          <form id="portalPreviewForm" style="display:grid;gap:0.75rem;margin-top:0.8rem;">
+            <label style="font-size:0.88rem;font-weight:700;">البريد الإلكتروني
+              <input type="email" id="portalEmail" required placeholder="student@blackwolf.local" style="width:100%;margin-top:0.25rem;padding:0.65rem 0.85rem;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--text);font-family:inherit;" />
+            </label>
+            <label style="font-size:0.88rem;font-weight:700;">كلمة المرور
+              <input type="password" id="portalPassword" required placeholder="••••••••" style="width:100%;margin-top:0.25rem;padding:0.65rem 0.85rem;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface-soft);color:var(--text);font-family:inherit;" />
+            </label>
+            <div id="portalMsg" style="font-size:0.85rem;color:var(--accent);min-height:1.2rem;"></div>
+            <div class="modal-actions">
+              <button type="submit" class="btn btn-primary" style="flex:1;">تسجيل الدخول (معاينة)</button>
+              <button type="button" class="btn btn-ghost" id="closePortalBtn">إغلاق</button>
+            </div>
+          </form>
+        `;
+        document.getElementById('closePortalBtn').addEventListener('click', () => {
+          document.getElementById('explainOverlay').classList.remove('open');
+        });
+        document.getElementById('portalPreviewForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          document.getElementById('portalMsg').textContent = 'النسخة المحلية لا تتصل بخادم المصادقة — اربطها بـ /api/v1/auth/login عند النشر.';
+        });
+        document.getElementById('explainOverlay').classList.add('open');
+      }
+      const spBtn = document.getElementById('studentPortalBtn');
+      const mspBtn = document.getElementById('mobileStudentPortalBtn');
+      if (spBtn) spBtn.addEventListener('click', openStudentPortalModal);
+      if (mspBtn) mspBtn.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.remove('open');
+        openStudentPortalModal();
+      });
+    })();
+  </script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
