@@ -544,7 +544,7 @@
     }
     .track-action-btn:hover { background: var(--surface-tint); }
 
-    /* Pythona Lab Grid */
+    /* Python Lab Grid */
     .py-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.9rem; }
     .py-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
@@ -854,7 +854,20 @@
       body { background: #fff !important; color: #000 !important; }
       .section { padding-block: 1rem !important; break-inside: avoid; }
     }
-  </style>
+  
+    /* Mobile layout hotfix */
+    @media (max-width: 820px) {
+      .topbar-inner { flex-wrap: wrap; gap: .45rem .6rem; min-height: auto; padding-block: .55rem; }
+      .brand { min-width: 0; flex: 1 1 100%; gap: .5rem; }
+      .brand-title { display: block; min-width: 0; font-size: .95rem; white-space: normal; overflow-wrap: anywhere; }
+      .brand-sub { display: block; font-size: .68rem; }
+      .topbar-actions { width: 100%; justify-content: flex-end; flex-wrap: wrap; gap: .45rem; }
+      .mobile-menu { max-height: calc(100vh - 140px); max-height: calc(100dvh - 140px); overflow-y: auto; overscroll-behavior: contain; }
+      .wa-float { display: none; }
+      .toast { bottom: max(1.2rem, env(safe-area-inset-bottom)); }
+      html { scroll-padding-top: 145px; }
+    }
+</style>
 </head>
 <body>
 
@@ -863,7 +876,7 @@
     <div class="container topbar-inner">
       <a href="#top" class="brand">
         <span class="brand-mark" aria-hidden="true">🐺</span>
-        <span>
+        <span class="brand-title">
           مكتبة البرمجة الشاملة
           <span class="brand-sub">BLACK-K92N.WOLF · Karim Nour</span>
         </span>
@@ -872,7 +885,7 @@
       <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#roadmap">الرحلة</a>
         <a href="#tracks">المسارات</a>
-        <a href="#pythona">مختبر Pythona</a>
+        <a href="#pythona">مختبر Python</a>
         <a href="#tools">البرامج</a>
         <a href="#trust">الديبلوم</a>
         <a href="#contact">تواصل</a>
@@ -892,7 +905,7 @@
     <div class="mobile-menu" id="mobileMenu">
       <a href="#roadmap">الرحلة خطوة بخطوة</a>
       <a href="#tracks">كل المسارات والشرح البسيط</a>
-      <a href="#pythona">مختبر أمثلة Pythona (19 عنصراً)</a>
+      <a href="#pythona">مختبر أمثلة Python (19 عنصراً)</a>
       <a href="#tools">أهم البرامج</a>
       <a href="#careers">فرص العمل</a>
       <a href="#trust">الديبلوم الرسمي والخبرة</a>
@@ -916,16 +929,16 @@
             إعداد المهندس <strong>كريم نور (Karim Nour)</strong> — خريج تطوير الأنظمة <span class="ltr">C#/.NET</span> من <strong>Lexicon Linköping (السويد)</strong>. بدل الأسماء الغريبة والأكواد المخيفة، كل مهارة وبرنامج ومثال عملي هنا مشروح بكلام عربي بسيط وتشبيه من الواقع.
           </p>
           <div class="hero-promise">
-            <strong>اضغط على أي مصطلح أو برنامج أو مثال Pythona</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
+            <strong>اضغط على أي مصطلح أو برنامج أو مثال Python</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
           </div>
           <div class="hero-actions">
             <a href="#quiz" class="btn btn-primary">حدد مسارك في 30 ثانية</a>
-            <a href="#pythona" class="btn btn-secondary">🧪 مختبر Pythona (19 عنصراً)</a>
+            <a href="#pythona" class="btn btn-secondary">🧪 مختبر Python (19 عنصراً)</a>
             <a href="https://wa.me/46763150744?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%83%D8%B1%D9%8A%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%83%D8%AA%D8%A8%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B1%D9%85%D8%AC%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D9%85%D9%84%D8%A9" target="_blank" rel="noopener" class="btn btn-whatsapp">💬 واتساب مباشر</a>
           </div>
           <div class="hero-metrics">
             <div class="metric"><strong>8 مسارات</strong><span>من الصفر للتخصص</span></div>
-            <div class="metric"><strong>19 عنصراً</strong><span>18 مثال Pythona + دليل</span></div>
+            <div class="metric"><strong>19 عنصراً</strong><span>18 مثال Python + دليل</span></div>
             <div class="metric"><strong>12 برنامج</strong><span>مشروح بدوره الحقيقي</span></div>
             <div class="metric"><strong>+9.5K</strong><span>متابع على Instagram</span></div>
           </div>
@@ -982,13 +995,13 @@
       </div>
     </section>
 
-    <!-- Pythona Examples Lab (18 files) -->
+    <!-- Python Examples Lab (18 files) -->
     <section class="section" id="pythona">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="section-kicker">ثالثاً: التطبيق العملي · Python 3.15 على iOS/iPadOS</span>
-            <h2 class="section-title">مختبر أمثلة Pythona (18 مشروعاً حقيقياً)</h2>
+            <h2 class="section-title">مختبر أمثلة Python (18 مشروعاً حقيقياً)</h2>
             <p class="section-sub">مجموعة الأمثلة العملية التي تثبت أن البرمجة ممتعة وتشتغل مباشرة على جهازك. اضغط على أي ملف لمعرفة فكرته، المكتبات المستخدمة، وما ستتعلمه منه.</p>
           </div>
           <div class="filter-pills" id="pyFilters"></div>
@@ -1218,8 +1231,8 @@
         'if-else': { title: 'الجمل الشرطية (If / Else)', category: 'أساسيات البرمجة', level: 'أول أسبوع', analogy: 'مثل الشرطي على المفترق: إذا الجو ممطر خذ المظلة، وإلا اطلع بدونها.', why: 'تخلي البرنامج ذكي ويتخذ قرارات حسب الموقف.', example: 'إذا كلمة السر صحيحة افتح الحساب، وإلا اعرض رسالة خطأ.', next: 'تعلّم بعدها الحلقات التكرارية (Loops).', code: 'if score >= 50:\n    print("ناجح!")\nelse:\n    print("حاول مرة أخرى")' },
         'loops': { title: 'الحلقات التكرارية (Loops)', category: 'أساسيات البرمجة', level: 'أول أسبوعين', analogy: 'بدل كتابة رسالة ترحيب 100 مرة، يرسلها الكمبيوتر للكل في ثانية.', why: 'توفر وقتك وتنجز المهام المكررة بدقة.', example: 'طباعة قائمة الطلاب أو إرسال إشعارات تلقائياً.', next: 'بعدها التفكير المنطقي وحل المشكلات.', code: 'for i in range(1, 4):\n    print("درس رقم", i)' },
         'logic': { title: 'التفكير المنطقي وحل المشكلات', category: 'أساسيات البرمجة', level: 'مهارة مستمرة', analogy: 'مثل حل لغز أو ترتيب خطوات: تحلل المشكلة وتصل لأقصر حل صحيح.', why: 'السوق يدفع مقابل حل المشكلات وليس حفظ الكود.', example: 'تصميم خطوات نظام حجز مواعيد قبل كتابة أي سطر برمجي.', next: 'انتقل مباشرة إلى Python.', code: '' },
-        'python-core': { title: 'كتابة البرامج بلغة Python', category: 'Python', level: 'ممتاز للمبتدئ', analogy: 'مثل جمل إنجليزية بسيطة تقرؤها وتفهمها فوراً.', why: 'أسرع لغة لتكسر بها حاجز الخوف وتبني برامج حقيقية.', example: 'آلة حاسبة، منظم مصاريف، أو أداة ترتيب ملفات.', next: 'نفّذ مشاريع عملية وجرّب مختبر أمثلة Pythona بالأسفل.', code: 'def welcome(name):\n    return f"أهلاً بك يا {name}!"\nprint(welcome("بطل"))' },
-        'python-projects': { title: 'مشاريع عملية بـ Python', category: 'Python', level: 'مبتدئ ← متوسط', analogy: 'مثل نزولك المسبح الحقيقي بعد قراءة أساسيات السباحة.', why: 'تثبّت المعلومة وتبني لك معرض أعمال حقيقي.', example: 'الأمثلة الـ 18 الموجودة في مختبر Pythona داخل هذه الصفحة!', next: 'ارفع مشاريعك على GitHub.', code: '' },
+        'python-core': { title: 'كتابة البرامج بلغة Python', category: 'Python', level: 'ممتاز للمبتدئ', analogy: 'مثل جمل إنجليزية بسيطة تقرؤها وتفهمها فوراً.', why: 'أسرع لغة لتكسر بها حاجز الخوف وتبني برامج حقيقية.', example: 'آلة حاسبة، منظم مصاريف، أو أداة ترتيب ملفات.', next: 'نفّذ مشاريع عملية وجرّب مختبر أمثلة Python بالأسفل.', code: 'def welcome(name):\n    return f"أهلاً بك يا {name}!"\nprint(welcome("بطل"))' },
+        'python-projects': { title: 'مشاريع عملية بـ Python', category: 'Python', level: 'مبتدئ ← متوسط', analogy: 'مثل نزولك المسبح الحقيقي بعد قراءة أساسيات السباحة.', why: 'تثبّت المعلومة وتبني لك معرض أعمال حقيقي.', example: 'الأمثلة الـ 18 الموجودة في مختبر Python داخل هذه الصفحة!', next: 'ارفع مشاريعك على GitHub.', code: '' },
         'python-gateway': { title: 'بوابة الذكاء الاصطناعي والبيانات والويب', category: 'Python', level: 'رؤية مستقبلية', analogy: 'جواز سفر يفتح لك أكثر من تخصص مطلوب.', why: 'نفس اللغة تخدمك في AI وتحليل البيانات وDjango للويب.', example: 'تبدأ بـ Python ← ثم Pandas أو Django أو Machine Learning.', next: 'استكشف قسم فرص العمل ومسارات التخصص.', code: '' },
         'git-versions': { title: 'حفظ جميع إصدارات المشروع (Git)', category: 'Git & GitHub', level: 'ضروري لكل مبرمج', analogy: 'مثل آلة زمن أو زر Undo لمشروعك بالكامل.', why: 'لو أخطأت بالتعديل، ترجع للنسخة الشغالة خلال ثوانٍ.', example: 'حفظ كل ميزة جديدة بنقطة (Commit) واضحة.', next: 'ارفع نسخك على GitHub.', code: 'git init\ngit add .\ngit commit -m "أول نسخة"' },
         'github-upload': { title: 'رفع مشاريعك على GitHub', category: 'Git & GitHub', level: 'معرض أعمالك', analogy: 'خزانة سحابية + سيرة ذاتية عملية لمشاريعك.', why: 'العميل والشركة يريدان رؤية كودك الحقيقي قبل التعاقد.', example: 'نشر المشروع مع ملف README يشرح فكرته.', next: 'تعلّم العمل الجماعي بالفروع (Branches).', code: 'git push origin main' },
@@ -1702,7 +1715,7 @@
       function openPythonaModal(file) {
         const p = PYTHONA_EXAMPLES.find((x) => x.file === file);
         if (!p) return;
-        document.getElementById('explainCategory').textContent = `مختبر Pythona • ${p.catLabel}`;
+        document.getElementById('explainCategory').textContent = `مختبر Python • ${p.catLabel}`;
         document.getElementById('explainTitle').textContent = p.file;
         document.getElementById('explainContent').innerHTML = `
           <div class="meta-row"><span class="meta-chip">Python 3.15 · iOS/iPadOS</span></div>
