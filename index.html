@@ -1371,11 +1371,14 @@
         cyber: { title: 'مسارك الأنسب: الأمن السيبراني', desc: 'تبدأ بالشبكات و Linux ثم أدوات الفحص الدفاعي القانونية.', items: ['basics-course', 'networking', 'linux', 'wireshark', 'nmap', 'burpsuite'] }
       };
 
-      const STORAGE_KEY = 'bw_school_unified_v3_2';
-      const THEME_KEY = 'bw_school_theme';
-      let planItems = loadJson(STORAGE_KEY, []);
+      const STORAGE_KEY = 'bw_library_plan_v1';
+      const THEME_KEY = 'bw_library_theme_v1';
+      let planItems = loadJson(STORAGE_KEY, null);
+      if (planItems === null) planItems = loadJson('bw_school_unified_v3_2', []);
       if (!Array.isArray(planItems)) planItems = [];
-      planItems = planItems.filter(item => item && typeof item === 'object' && typeof item.id === 'string');
+      const seenPlanIds = new Set();
+      planItems = planItems.filter(item => item && typeof item.id === 'string' && Object.prototype.hasOwnProperty.call(GLOSSARY,item.id) && !seenPlanIds.has(item.id) && seenPlanIds.add(item.id)).map(item => ({id:item.id,title:GLOSSARY[item.id].title,category:GLOSSARY[item.id].category,done:item.done === true}));
+      saveJson(STORAGE_KEY, planItems);
       let activeStageId = STAGES[0].id;
       let activeTrackFilter = 'all';
       let trackQuery = '';
@@ -1602,7 +1605,7 @@
 
       const TOOL_FILTERS = [
         { id: 'all', label: 'الكل (12)' }, { id: 'day1', label: 'ابدأ بها اليوم' },
-        { id: 'code', label: 'كتابة الكود' }, { id: 'apps', label: 'تطبيقات واختبار API' }, { id: 'security', label: 'أمن سيبراني' }
+        { id: 'code', label: 'كتابة الكود' }, { id: 'apps', label: 'تطبيقات واختبار API' }, { id: 'security', label: 'أمن سيبراني' }, { id: 'projects', label: 'إدارة المشاريع' }, { id: 'design', label: 'التصميم' }
       ];
 
       function renderToolFilters() {
@@ -1746,7 +1749,10 @@
           <div class="modal-actions"><button type="button" class="btn btn-primary" id="modalClosePy" style="flex:1;">إغلاق</button></div>
         `;
         document.getElementById('explainOverlay').classList.add('open');
+        _lastFocused = document.activeElement;
+        document.body.style.overflow = 'hidden';
         document.getElementById('modalClosePy').addEventListener('click', closeExplainModal);
+        document.getElementById('modalClosePy').focus();
       }
 
       let _lastFocused = null;
@@ -1813,7 +1819,7 @@
         list.dataset.signature = signature;
         list.innerHTML = planItems.map((i) => `
           <div class="plan-row ${i.done ? 'done' : ''}" data-row="${escapeHtml(i.id)}">
-            <input type="checkbox" class="plan-check" data-chk="${escapeHtml(i.id)}" ${i.done ? 'checked' : ''} />
+            <input type="checkbox" class="plan-check" aria-label="${escapeHtml(i.title)}" data-chk="${escapeHtml(i.id)}" ${i.done ? 'checked' : ''} />
             <div><span class="plan-row-title">${escapeHtml(i.title)}</span><span class="plan-row-cat">${escapeHtml(i.category)}</span></div>
             <button type="button" class="remove-btn" data-rm="${escapeHtml(i.id)}">حذف</button>
           </div>
