@@ -1,7 +1,7 @@
 {
-  "name": "مكتبة البرمجة الشاملة | BLACK-K92N.WOLF",
+  "name": "مكتبة البرمجة الشاملة | BLACK-K92N-WOLF",
   "short_name": "مكتبة البرمجة",
-  "description": "مكتبة البرمجة الشاملة من الصفر حتى الاحتراف — إعداد المهندس كريم نور (Karim Nour)",
+  "description": "مسارات تعليمية عربية وفهرس أفكار Python وأدوات تقنية وخطة تعلم شخصية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
