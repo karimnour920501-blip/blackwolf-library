@@ -955,7 +955,7 @@
             
           </h1>
           <p class="hero-desc">مكتبة تعليمية عربية مجانية تساعدك على فهم البرمجة واختيار مسار تعلم مناسب. المحتوى شروحات وأفكار وتمارين؛ لا يمثل حزمة مشاريع تنفيذية مكتملة.</p>
-          <div class="hero-promise"><p style="margin-bottom:.5rem">حالة المكتبة: نسخة تعليمية عامة مجانية للتصفح، وليست حزمة برمجيات تنفيذية أو شهادة معتمدة. ملفات أمثلة Python التنفيذية غير مرفقة؛ المشاريع أهداف وأفكار للتعلم وليست حزمة مشاريع مكتملة. التوافق الكامل مع المتصفحات والعمل دون اتصال قيد الاختبار.</p>
+          <div class="hero-promise"><p style="margin-bottom:.5rem"><strong>حالة المحتوى والتحقق</strong> — مكتبة تعليمية مجانية للتصفح. فهرس Python يضم أوصافاً تعليمية فقط؛ لا ملفات تنفيذية أو مشاريع مكتملة للتنزيل. المقاطع البرمجية توضيحية وغير مختبرة بالكامل. التوافق مع المتصفحات والعمل دون اتصال قيد الاختبار. لا بيع أو دفع في هذه النسخة.</p>
             <strong>اضغط على أي مصطلح أو وصف لأداة أو فكرة Python</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
           </div>
           <div class="hero-actions">
@@ -1381,7 +1381,7 @@
       if (!Array.isArray(planItems)) planItems = [];
       const seenPlanIds = new Set();
       planItems = planItems.filter(item => item && typeof item.id === 'string' && Object.prototype.hasOwnProperty.call(GLOSSARY,item.id) && !seenPlanIds.has(item.id) && seenPlanIds.add(item.id)).map(item => ({id:item.id,title:GLOSSARY[item.id].title,category:GLOSSARY[item.id].category,done:item.done === true}));
-      saveJson(STORAGE_KEY, planItems);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(planItems)); } catch {}
       let activeStageId = STAGES[0].id;
       let activeTrackFilter = 'all';
       let trackQuery = '';
@@ -1396,7 +1396,7 @@
         try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
       }
       function saveJson(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch { showToast('تعذّر حفظ الخطة محلياً؛ قد تفقد التغييرات عند إغلاق الصفحة.'); return false; }
       }
       function escapeHtml(s) {
         return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
