@@ -64,3 +64,65 @@ jobs:
           print(f'STATIC PASS: {len(required)} files, {len(page.ids)} static IDs, {len(page.scripts)} inline scripts')
           print('Browser runtime, offline and commercial readiness: NOT VERIFIED by this gate')
           PY
+
+  browser-verify:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install browser test dependencies
+        run: |
+          python3 -m pip install playwright==1.51.0
+          python3 -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Verify mobile layout and offline reload
+        env:
+          TEST_BROWSER: ${{ matrix.browser }}
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/library-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID"' EXIT
+          python3 - <<'PY'
+          import os, time, urllib.request
+          from playwright.sync_api import sync_playwright, expect
+          url = 'http://127.0.0.1:8765/index.html'
+          for attempt in range(30):
+              try:
+                  urllib.request.urlopen(url, timeout=1).close()
+                  break
+              except OSError:
+                  time.sleep(1)
+          else:
+              raise RuntimeError('HTTP server unavailable')
+          with sync_playwright() as p:
+              browser = getattr(p, os.environ['TEST_BROWSER']).launch()
+              context = browser.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True, service_workers='allow')
+              page = context.new_page()
+              errors = []
+              page.on('pageerror', lambda error: errors.append(str(error)))
+              response = page.goto(url, wait_until='load')
+              assert response and response.ok, 'Initial navigation failed'
+              expect(page.locator('#tracksGrid')).to_be_visible()
+              expect(page.locator('#pyGrid')).not_to_be_empty()
+              assert page.locator('html').get_attribute('dir') == 'rtl'
+              assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Horizontal overflow'
+              before = page.locator('html').get_attribute('class')
+              page.locator('#themeToggle').click()
+              assert page.locator('html').get_attribute('class') != before, 'Theme toggle did not change class'
+              page.locator('#openPlanBtn').click()
+              expect(page.locator('#closePlanBtn')).to_be_visible()
+              page.locator('#closePlanBtn').click()
+              page.evaluate('navigator.serviceWorker.ready')
+              page.wait_for_function('!!navigator.serviceWorker.controller', timeout=20000)
+              context.set_offline(True)
+              page.reload(wait_until='load')
+              expect(page.locator('#tracksGrid')).to_be_visible()
+              expect(page.locator('#pyGrid')).not_to_be_empty()
+              assert not errors, errors
+              print('PASS: mobile smoke, theme, plan, service worker control, offline reload')
+              browser.close()
+          PY
