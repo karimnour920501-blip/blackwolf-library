@@ -165,7 +165,9 @@ jobs:
                   assert response.from_service_worker, 'Navigation not served by service worker'
               else:
                   context.set_offline(True)
-                  page.reload(wait_until='domcontentloaded')
+                  response = page.reload(wait_until='domcontentloaded')
+                  assert response and response.ok, 'Offline reload failed'
+                  assert response.from_service_worker, 'Offline response not served by service worker'
               expect(page.locator('#tracksGrid')).to_be_visible()
               expect(page.locator('#pyGrid')).not_to_be_empty()
               assert not errors, errors
