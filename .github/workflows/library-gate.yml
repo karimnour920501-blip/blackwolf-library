@@ -1,0 +1,66 @@
+name: BLACKWOLF Library Gate
+on:
+  push:
+    branches: [main, v2-redesign]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static evidence and syntax checks
+        run: |
+          python3 - <<'PY'
+          import json, re, subprocess, tempfile
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from collections import Counter
+          def check(ok, message):
+              if not ok:
+                  raise SystemExit(message)
+          required = ['index.html', 'manifest.json', 'sw.js', 'icon.svg']
+          check(all(Path(f).is_file() for f in required), 'Missing required PWA files')
+          html = Path('index.html').read_text(encoding='utf-8')
+          manifest = json.loads(Path('manifest.json').read_text(encoding='utf-8'))
+          sw = Path('sw.js').read_text(encoding='utf-8')
+          class Page(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids, self.scripts = [], []
+                  self.script = None
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  if 'id' in attrs: self.ids.append(attrs['id'])
+                  if tag == 'script' and not attrs.get('src') and attrs.get('type', '') in ('', 'text/javascript', 'application/javascript'):
+                      self.script = []
+              def handle_data(self, data):
+                  if self.script is not None: self.script.append(data)
+              def handle_endtag(self, tag):
+                  if tag == 'script' and self.script is not None:
+                      self.scripts.append(''.join(self.script))
+                      self.script = None
+          page = Page()
+          page.feed(html)
+          duplicates = [k for k,v in Counter(page.ids).items() if v > 1]
+          check(not duplicates, f'Duplicate static IDs: {duplicates}')
+          forbidden = ['github.com/karimnnour920501-blip', '100% بدون إنترنت', 'تعمل 100%']
+          check(not any(t in html for t in forbidden), 'Forbidden claim or incorrect link')
+          check(not re.search(r'(?<![A-Za-z])Pythona(?![A-Za-z])', html), 'Legacy standalone label')
+          check(manifest.get('dir') == 'rtl' and manifest.get('lang') == 'ar', 'Manifest language/direction')
+          check(manifest.get('scope') == './', 'Unexpected manifest scope')
+          check('CACHE_NAME' in sw, 'Missing cache name')
+          check('لا تتوفر ملفات الأمثلة التنفيذية' in html, 'Missing Python evidence disclosure')
+          check(bool(page.scripts), 'No inline JavaScript found')
+          subprocess.run(['node', '--check', 'sw.js'], check=True)
+          with tempfile.TemporaryDirectory() as tmp:
+              for i, script in enumerate(page.scripts):
+                  path = Path(tmp) / f'script-{i}.js'
+                  path.write_text(script, encoding='utf-8')
+                  subprocess.run(['node', '--check', str(path)], check=True)
+          print(f'STATIC PASS: {len(required)} files, {len(page.ids)} static IDs, {len(page.scripts)} inline scripts')
+          print('Browser runtime, offline and commercial readiness: NOT VERIFIED by this gate')
+          PY
