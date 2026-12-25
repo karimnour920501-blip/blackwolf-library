@@ -952,7 +952,7 @@
             
           </h1>
           <p class="hero-desc">مكتبة تعليمية عربية مجانية تساعدك على فهم البرمجة واختيار مسار تعلم مناسب. المحتوى شروحات وأفكار وتمارين؛ لا يمثل حزمة مشاريع تنفيذية مكتملة.</p>
-          <div class="hero-promise"><p style="margin-bottom:.5rem">حالة المكتبة: نسخة تعليمية عامة مجانية، وليست حزمة برمجيات تنفيذية أو شهادة معتمدة. ملفات أمثلة Python التنفيذية غير مرفقة؛ المشاريع أهداف وأفكار للتعلم وليست حزمة مشاريع مكتملة. التوافق الكامل مع المتصفحات والعمل دون اتصال قيد الاختبار.</p>
+          <div class="hero-promise"><p style="margin-bottom:.5rem">حالة المكتبة: نسخة تعليمية عامة مجانية للتصفح، وليست حزمة برمجيات تنفيذية أو شهادة معتمدة. ملفات أمثلة Python التنفيذية غير مرفقة؛ المشاريع أهداف وأفكار للتعلم وليست حزمة مشاريع مكتملة. التوافق الكامل مع المتصفحات والعمل دون اتصال قيد الاختبار.</p>
             <strong>اضغط على أي مصطلح أو وصف لأداة أو فكرة Python</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
           </div>
           <div class="hero-actions">
@@ -1071,7 +1071,7 @@
         <div class="section-head">
           <div>
             <span class="section-kicker">خامساً: وين تودّيك هذه المهارات؟</span>
-            <h2 class="section-title">فرص العمل بعد ما تبني أساسك</h2>
+            <h2 class="section-title">مسارات مهنية للاستكشاف — دون ضمان توظيف</h2>
             <p class="section-sub">اختر أي مجال لترى كيف يرتبط مباشرة بمسارات المكتبة.</p>
           </div>
         </div>
@@ -1088,7 +1088,7 @@
         <div class="section-head">
           <div>
             <span class="section-kicker">سادساً: التوثيق الرسمي والمصداقية</span>
-            <h2 class="section-title">المؤسس والديبلوم الرسمي · Lexicon Sweden</h2>
+            <h2 class="section-title">المؤسس والخلفية التعليمية · Lexicon Sweden</h2>
             <p class="section-sub">المكتبة من إعداد كريم نور، بخلفية في تطوير الأنظمة والبرمجيات.</p>
           </div>
           
@@ -1866,7 +1866,7 @@
       document.getElementById('closePlanBtn').addEventListener('click', closePlanDrawer);
       document.getElementById('closeExplainBtn').addEventListener('click', closeExplainModal);
       document.getElementById('copyPlanBtn').addEventListener('click', copyPlan);
-      document.getElementById('clearPlanBtn').addEventListener('click', () => { planItems = []; saveJson(STORAGE_KEY, planItems); updatePlanBadge(); renderTracks(); renderPlanDrawer(); showToast('تم مسح الخطة'); });
+      document.getElementById('clearPlanBtn').addEventListener('click', () => { if (!window.confirm('هل تريد حذف خطة التعلم المحلية بالكامل؟')) return; planItems = []; saveJson(STORAGE_KEY, planItems); updatePlanBadge(); renderTracks(); renderPlanDrawer(); showToast('تم مسح الخطة'); });
       document.getElementById('explainOverlay').addEventListener('click', (e) => { if (e.target.id === 'explainOverlay') closeExplainModal(); });
       document.getElementById('planOverlay').addEventListener('click', (e) => { if (e.target.id === 'planOverlay') closePlanDrawer(); });
       document.getElementById('trackSearch').addEventListener('input', (e) => { trackQuery = e.target.value; renderTracks(); });
