@@ -4,6 +4,9 @@ on:
     branches: [main, v2-redesign]
   pull_request:
   workflow_dispatch:
+concurrency:
+  group: library-gate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -68,7 +71,7 @@ jobs:
   browser-verify:
     needs: verify
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
     strategy:
       fail-fast: false
       matrix:
@@ -82,13 +85,14 @@ jobs:
           python3 -m pip install playwright==1.51.0
           python3 -m playwright install --with-deps ${{ matrix.browser }}
       - name: Verify mobile layout and offline reload
+        timeout-minutes: 2
         env:
           TEST_BROWSER: ${{ matrix.browser }}
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/library-server.log 2>&1 &
           SERVER_PID=$!
           trap 'kill "$SERVER_PID"' EXIT
-          python3 - <<'PY'
+          timeout --kill-after=5s 90s python3 -u - <<'PY'
           import os, time, urllib.request
           from playwright.sync_api import sync_playwright, expect
           url = 'http://127.0.0.1:8765/index.html'
@@ -104,9 +108,12 @@ jobs:
               browser = getattr(p, os.environ['TEST_BROWSER']).launch()
               context = browser.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True, service_workers='allow')
               page = context.new_page()
+              page.set_default_timeout(15000)
+              page.set_default_navigation_timeout(15000)
               errors = []
               page.on('pageerror', lambda error: errors.append(str(error)))
-              response = page.goto(url, wait_until='load')
+              print('Opening library', flush=True)
+              response = page.goto(url, wait_until='domcontentloaded')
               assert response and response.ok, 'Initial navigation failed'
               expect(page.locator('#tracksGrid')).to_be_visible()
               expect(page.locator('#pyGrid')).not_to_be_empty()
@@ -118,10 +125,11 @@ jobs:
               page.locator('#openPlanBtn').click()
               expect(page.locator('#closePlanBtn')).to_be_visible()
               page.locator('#closePlanBtn').click()
-              page.evaluate('navigator.serviceWorker.ready')
-              page.wait_for_function('!!navigator.serviceWorker.controller', timeout=20000)
+              print('Waiting for service worker control', flush=True)
+              page.wait_for_function('navigator.serviceWorker && !!navigator.serviceWorker.controller', timeout=10000)
+              print('Testing offline reload', flush=True)
               context.set_offline(True)
-              page.reload(wait_until='load')
+              page.reload(wait_until='domcontentloaded')
               expect(page.locator('#tracksGrid')).to_be_visible()
               expect(page.locator('#pyGrid')).not_to_be_empty()
               assert not errors, errors
