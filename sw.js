@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bw-library-evidence-v9';
+const CACHE_NAME = 'bw-library-evidence-v10';
 const ASSETS = ['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
