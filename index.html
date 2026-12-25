@@ -966,7 +966,7 @@
           <div class="hero-metrics">
             <div class="metric"><strong>8 مسارات</strong><span>من الصفر للتخصص</span></div>
             <div class="metric"><strong>19 عنصراً</strong><span>17 وصفاً لبرامج Python + وصف Notebook + وصف دليل</span></div>
-            <div class="metric"><strong>12 برنامج</strong><span>مشروح بدوره الحقيقي</span></div>
+            <div class="metric"><strong>12 أداة</strong><span>مشروح بدوره الحقيقي</span></div>
             
           </div>
         </div>
@@ -1301,17 +1301,17 @@
       const STAGES = [
         { id: 's1', kicker: 'المرحلة 1', title: 'الأساسيات', heading: 'افهم كيف يفكر الكمبيوتر بدون تعقيد', desc: 'تكسر حاجز الخوف وتفهم المنطق البرمجي البسيط قبل الدخول في أي تخصص.', outcome: 'تفهم أي كود بسيط وتفكر بخطوات منظمة لحل المشكلات.', modules: ['basics-course', 'variables', 'if-else', 'loops', 'logic'] },
         { id: 's2', kicker: 'المرحلة 2', title: 'أول لغة وأدواتك', heading: 'اكتب برامج حقيقية ونظّم شغلك', desc: 'تبدأ بـ Python السهلة، تحفظ مشاريعك بـ Git & GitHub، وتفهم أساسيات البيانات.', outcome: 'هدف تدريبي: بناء مشاريعك الخاصة ورفعها على GitHub.', modules: ['python-core', 'python-projects', 'git-versions', 'github-upload', 'arrays'] },
-        { id: 's3', kicker: 'المرحلة 3', title: 'اختر تخصصك', heading: 'ركّز على مسار واحد يناسب شغفك', desc: 'الويب، الموبايل، الذكاء الاصطناعي والبيانات، أو الأمن السيبراني — اختر واحداً وأتقنه.', outcome: 'مشروع متخصص حقيقي يثبت مهارتك عملياً.', modules: ['html', 'react', 'flutter', 'py-data', 'networking'] },
-        { id: 's4', kicker: 'المرحلة 4', title: 'سوق العمل', heading: 'حوّل مهارتك إلى دخل وفرص حقيقية', desc: 'جهّز معرض أعمالك وانطلق للعمل الحر، الشركات الناشئة، شركات البرمجيات والتسويق، أو فرص مصر والخليج.', outcome: 'انتقال واضح من التعلم إلى تقديم قيمة حقيقية للعملاء.', modules: ['searching', 'sorting', 'sql', 'git-team'] }
+        { id: 's3', kicker: 'المرحلة 3', title: 'اختر تخصصك', heading: 'ركّز على مسار واحد يناسب شغفك', desc: 'الويب، الموبايل، الذكاء الاصطناعي والبيانات، أو الأمن السيبراني — اختر واحداً وأتقنه.', outcome: 'هدف تدريبي: تنفيذ مشروع متخصص والتحقق منه.', modules: ['html', 'react', 'flutter', 'py-data', 'networking'] },
+        { id: 's4', kicker: 'المرحلة 4', title: 'سوق العمل', heading: 'حوّل مهارتك إلى دخل وفرص حقيقية', desc: 'جهّز معرض أعمالك وانطلق للعمل الحر، الشركات الناشئة، شركات البرمجيات والتسويق، أو فرص مصر والخليج.', outcome: 'هدف تدريبي: الاستعداد لتقديم خدمات بعد اكتساب المهارة.', modules: ['searching', 'sorting', 'sql', 'git-team'] }
       ];
 
       const TRACKS = [
-        { id: 't-basics', name: 'أساسيات البرمجة', icon: '🔹', tone: 'tone-teal', category: 'beginner', badge: 'ابدأ هنا', level: 'من الصفر التام', plain: 'تفكير منطقي صحيح خطوة بخطوة قبل أي لغة.', outcome: 'تكسر حاجز الخوف نهائياً.', groups: [{ label: 'يشمل:', items: ['basics-course', 'variables', 'if-else', 'loops', 'logic'] }] },
+        { id: 't-basics', name: 'أساسيات البرمجة', icon: '🔹', tone: 'tone-teal', category: 'beginner', badge: 'ابدأ هنا', level: 'من الصفر التام', plain: 'تفكير منطقي صحيح خطوة بخطوة قبل أي لغة.', outcome: 'التدرّب على أساسيات التفكير البرمجي.', groups: [{ label: 'يشمل:', items: ['basics-course', 'variables', 'if-else', 'loops', 'logic'] }] },
         { id: 't-python', name: 'Python', icon: '🐍', tone: 'tone-emerald', category: 'beginner', badge: 'مناسبة للمبتدئين', level: 'مبتدئ ← متعدد الاستخدامات', plain: 'لغة مناسبة للمبتدئين، وبوابتك للذكاء الاصطناعي والبيانات والويب.', outcome: 'هدف تدريبي: كتابة برامجك ومشاريعك الخاصة.', groups: [{ label: 'مسار Python:', items: ['python-core', 'python-projects', 'python-gateway'] }] },
         { id: 't-git', name: 'Git & GitHub', icon: '🔥', tone: 'tone-amber', category: 'career', badge: 'مهارة عمل', level: 'ضروري مع كل تخصص', plain: 'حفظ إصدارات المشروع ورفعه وإدارة الأكواد باحتراف داخل فريق.', outcome: 'هدف تدريبي: بناء معرض أعمال خاص بك.', groups: [{ label: 'يشمل:', items: ['git-versions', 'github-upload', 'git-team'] }] },
         { id: 't-dsa', name: 'Data Structures & Algorithms', icon: '🧠', tone: 'tone-violet', category: 'career', badge: 'مقابلات العمل', level: 'برمجة احترافية', plain: 'تنظيم البيانات والبحث والترتيب بذكاء لاجتياز المقابلات.', outcome: 'تفكير هندسي أسرع.', groups: [{ label: 'يشمل:', items: ['arrays', 'strings', 'linked-lists', 'trees', 'searching', 'sorting'] }] },
-        { id: 't-web', name: 'تطوير مواقع الويب (Web)', icon: '🌐', tone: 'tone-blue', category: 'apps', badge: 'طلب عالٍ جداً', level: 'Front-End + Back-End', plain: 'بناء واجهات جذابة (Front-End) وخوادم وقواعد بيانات قوية (Back-End).', outcome: 'هدف تعليمي: بناء مواقع كاملة بعد التطبيق والاختبار.', groups: [{ label: 'Front-End', items: ['html', 'css', 'javascript', 'bootstrap', 'tailwind', 'react', 'vue', 'angular'] }, { label: 'Back-End', items: ['nodejs', 'express', 'mysql', 'mongodb', 'django'] }] },
-        { id: 't-mobile', name: 'تطوير تطبيقات الموبايل', icon: '📱', tone: 'tone-teal', category: 'apps', badge: 'Android + iPhone', level: 'متوسط • نتائج ملموسة', plain: 'بناء تطبيقات Android و iPhone بكود واحد وخدمات Firebase الجاهزة.', outcome: 'تطبيق موبايل حقيقي.', groups: [{ label: 'يشمل:', items: ['flutter', 'react-native', 'firebase'] }] },
+        { id: 't-web', name: 'تطوير مواقع الويب (Web)', icon: '🌐', tone: 'tone-blue', category: 'apps', badge: 'مسار تطوير', level: 'Front-End + Back-End', plain: 'بناء واجهات جذابة (Front-End) وخوادم وقواعد بيانات قوية (Back-End).', outcome: 'هدف تعليمي: بناء مواقع كاملة بعد التطبيق والاختبار.', groups: [{ label: 'Front-End', items: ['html', 'css', 'javascript', 'bootstrap', 'tailwind', 'react', 'vue', 'angular'] }, { label: 'Back-End', items: ['nodejs', 'express', 'mysql', 'mongodb', 'django'] }] },
+        { id: 't-mobile', name: 'تطوير تطبيقات الموبايل', icon: '📱', tone: 'tone-teal', category: 'apps', badge: 'Android + iPhone', level: 'متوسط • نتائج ملموسة', plain: 'بناء تطبيقات Android و iPhone بكود واحد وخدمات Firebase الجاهزة.', outcome: 'هدف تدريبي: بناء تطبيق موبايل واختباره.', groups: [{ label: 'يشمل:', items: ['flutter', 'react-native', 'firebase'] }] },
         { id: 't-ai', name: 'الذكاء الاصطناعي وتحليل البيانات', icon: '🤖', tone: 'tone-amber', category: 'data', badge: 'مسار تخصصي', level: 'مبني على Python و SQL', plain: 'فهم البيانات وتصويرها وبناء نماذج تعلم آلي وعميق.', outcome: 'تحويل الأرقام إلى قرارات ذكية.', groups: [{ label: 'ستتعلم:', items: ['py-data', 'ml', 'dl', 'dataviz', 'sql'] }] },
         { id: 't-cyber', name: 'الأمن السيبراني (Cyber Security)', icon: '🛡', tone: 'tone-rose', category: 'security', badge: 'حماية الأنظمة', level: 'يبدأ بالشبكات و Linux', plain: 'حماية المواقع والشبكات بفهم الثغرات وأدوات الفحص القانوني.', outcome: 'أساس دفاعي قوي.', groups: [{ label: 'يشمل:', items: ['networking', 'linux', 'kali', 'nmap', 'wireshark', 'burpsuite', 'sqli', 'xss', 'mitm'] }] }
       ];
@@ -1369,7 +1369,7 @@
 
       const QUIZ_RECS = {
         web: { title: 'مسار مقترح: تطوير مواقع الويب', desc: 'مسار يتيح بناء واجهات مرئية والتدرّب على مهارات تطوير الويب.', items: ['basics-course', 'html', 'css', 'javascript', 'tailwind', 'react', 'github-upload'] },
-        mobile: { title: 'مسار مقترح: تطوير تطبيقات الموبايل', desc: 'تبني تطبيقات حقيقية تعمل على Android و iPhone.', items: ['basics-course', 'variables', 'flutter', 'firebase', 'github-upload'] },
+        mobile: { title: 'مسار مقترح: تطوير تطبيقات الموبايل', desc: 'تتعلم أساسيات بناء تطبيقات Android و iPhone واختبارها.', items: ['basics-course', 'variables', 'flutter', 'firebase', 'github-upload'] },
         ai: { title: 'مسار مقترح: الذكاء الاصطناعي والبيانات', desc: 'تبدأ بـ Python السهلة وتبني عليها SQL وتصوير البيانات و ML.', items: ['basics-course', 'python-core', 'py-data', 'sql', 'dataviz', 'ml'] },
         cyber: { title: 'مسار مقترح: الأمن السيبراني', desc: 'تبدأ بالشبكات و Linux ثم أدوات الفحص الدفاعي القانونية.', items: ['basics-course', 'networking', 'linux', 'wireshark', 'nmap', 'burpsuite'] }
       };
