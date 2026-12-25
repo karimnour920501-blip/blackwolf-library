@@ -1,5 +1,5 @@
-const CACHE_NAME = 'bw-library-evidence-v13';
-const ASSETS = ['./','./index.html','./manifest.json','./icon.svg'];
+const CACHE_NAME = 'bw-library-python-batch02-v14';
+const ASSETS = ['./','./index.html','./manifest.json','./icon.svg','./python-examples/01_temperature.py','./python-examples/02_word_count.py','./python-examples/03_budget.py','./python-examples/04_password_generator.py','./python-examples/05_csv_summary.py','./python-examples/06_invoice_calculator.py'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

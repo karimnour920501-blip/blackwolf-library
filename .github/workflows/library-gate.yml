@@ -1,7 +1,7 @@
 name: BLACKWOLF Library Gate
 on:
   push:
-    branches: [main, v2-redesign]
+    branches: [main, v2-redesign, batch-02-python]
   pull_request:
   workflow_dispatch:
 concurrency:
@@ -56,7 +56,14 @@ jobs:
           check(manifest.get('dir') == 'rtl' and manifest.get('lang') == 'ar', 'Manifest language/direction')
           check(manifest.get('scope') == './', 'Unexpected manifest scope')
           check('CACHE_NAME' in sw, 'Missing cache name')
-          check('لا تتوفر ملفات الأمثلة التنفيذية' in html, 'Missing Python evidence disclosure')
+          check('id="executable-python"' in html, 'Missing executable section')
+          names = ['01_temperature.py', '02_word_count.py', '03_budget.py', '04_password_generator.py', '05_csv_summary.py', '06_invoice_calculator.py']
+          for name in names:
+              path = 'python-examples/' + name
+              check(Path(path).is_file(), 'Missing program: ' + path)
+              check(f'href="./{path}" download' in html, 'Missing download: ' + path)
+              check(f'./{path}' in sw, 'Missing cache asset: ' + path)
+          check('19 عنصراً وصفياً' in html, 'Missing descriptive index distinction')
           check(bool(page.scripts), 'No inline JavaScript found')
           subprocess.run(['node', '--check', 'sw.js'], check=True)
           with tempfile.TemporaryDirectory() as tmp:
@@ -178,6 +185,9 @@ jobs:
                   assert response.from_service_worker, 'Offline response not served by service worker'
               expect(page.locator('#tracksGrid')).to_be_visible()
               expect(page.locator('#pyGrid')).not_to_be_empty()
+              expect(page.locator('#executable-python a[download]')).to_have_count(6)
+              cached = page.evaluate("async () => { const links = [...document.querySelectorAll('#executable-python a[download]')]; return Promise.all(links.map(async a => { const r = await fetch(a.href); return r.ok && (await r.text()).length > 0; })); }")
+              assert len(cached) == 6 and all(cached), 'Offline Python downloads failed'
               assert not errors, errors
               print('PASS: mobile smoke, theme, plan, service worker control, offline reload')
               browser.close()
