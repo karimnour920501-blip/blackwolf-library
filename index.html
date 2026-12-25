@@ -955,7 +955,7 @@
             
           </h1>
           <p class="hero-desc">مكتبة تعليمية عربية مجانية تساعدك على فهم البرمجة واختيار مسار تعلم مناسب. المحتوى شروحات وأفكار وتمارين؛ لا يمثل حزمة مشاريع تنفيذية مكتملة.</p>
-          <div class="hero-promise"><p style="margin-bottom:.5rem"><strong>حالة المحتوى والتحقق</strong> — مكتبة تعليمية مجانية للتصفح. فهرس Python يضم أوصافاً تعليمية فقط؛ لا ملفات تنفيذية أو مشاريع مكتملة للتنزيل. المقاطع البرمجية توضيحية؛ لا توجد نتائج اختبار تشغيل موثقة لهذه النسخة. التوافق مع المتصفحات والعمل دون اتصال قيد الاختبار. خدمات التواصل والروابط الخارجية تتطلب الإنترنت. لا بيع أو دفع في هذه النسخة.</p>
+          <div class="hero-promise"><p style="margin-bottom:.5rem"><strong>حالة المحتوى والتحقق</strong> — مكتبة تعليمية مجانية للتصفح. فهرس Python يضم أوصافاً تعليمية فقط؛ لا ملفات تنفيذية أو مشاريع مكتملة للتنزيل. المقاطع البرمجية توضيحية؛ لا توجد نتائج اختبار تشغيل موثقة لهذه النسخة. لا تُعامل أسماء الملفات في الفهرس على أنها ملفات موجودة. التوافق مع المتصفحات والعمل دون اتصال قيد الاختبار. خدمات التواصل والروابط الخارجية تتطلب الإنترنت. لا بيع أو دفع في هذه النسخة.</p>
             <strong>اضغط على أي مصطلح أو وصف لأداة أو فكرة Python</strong> لتفهم فوراً: ما هو، ليش تحتاجه، مثال قريب من حياتك، وتضيفه لخطتك الشخصية.
           </div>
           <div class="hero-actions">
@@ -1600,7 +1600,7 @@
               <span class="py-file">${escapeHtml(p.file)}</span>
               <span class="py-cat">${escapeHtml(p.catLabel)}</span>
             </div>
-            <div class="py-desc">${escapeHtml(p.desc)}</div><div class="py-desc" style="margin-top:.4rem;font-size:.75rem">فكرة للتطبيق الذاتي · لا يوجد ملف للتنزيل</div>
+            <div class="py-desc">${escapeHtml(p.desc)}</div><div class="py-desc" style="margin-top:.4rem;font-size:.75rem">اسم ملف مقترح للتطبيق الذاتي · لا يوجد ملف للتنزيل</div>
           </button>
         `).join('');
         grid.querySelectorAll('[data-py-file]').forEach((b) => b.addEventListener('click', () => openPythonaModal(b.dataset.pyFile)));
@@ -1747,7 +1747,7 @@
         const p = PYTHONA_EXAMPLES.find((x) => x.file === file);
         if (!p) return;
         document.getElementById('explainCategory').textContent = `فهرس Python • ${p.catLabel}`;
-        document.getElementById('explainTitle').textContent = p.file;
+        document.getElementById('explainTitle').textContent = 'اسم مقترح: ' + p.file;
         document.getElementById('explainContent').innerHTML = `
           <div class="meta-row"><span class="meta-chip">وصف تعليمي فقط · الملف التنفيذي غير مرفق</span></div>
           <div class="explain-block"><h4>فكرة المثال</h4><p>${escapeHtml(p.desc)}</p></div>
