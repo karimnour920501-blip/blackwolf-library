@@ -91,9 +91,10 @@ jobs:
         run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/library-server.log 2>&1 &
           SERVER_PID=$!
+          export SERVER_PID
           trap 'kill "$SERVER_PID" 2>/dev/null || true; cat /tmp/library-server.log' EXIT
           timeout --kill-after=5s 90s python3 -u - <<'PY'
-          import os, time, urllib.request
+          import os, time, urllib.request, signal, socket
           from playwright.sync_api import sync_playwright, expect
           url = 'http://localhost:8765/index.html'
           for attempt in range(30):
@@ -148,8 +149,23 @@ jobs:
                   print('Console errors:', console_errors, flush=True)
                   print('SW registrations:', page.evaluate("""async () => navigator.serviceWorker ? Promise.race([navigator.serviceWorker.getRegistrations().then(rs => rs.map(r => ({scope:r.scope, active:r.active?.state, installing:r.installing?.state, waiting:r.waiting?.state}))), new Promise(resolve => setTimeout(() => resolve('diagnostic timeout'), 3000))]) : []"""), flush=True)
               print('Testing offline reload', flush=True)
-              context.set_offline(True)
-              page.reload(wait_until='domcontentloaded')
+              if os.environ['TEST_BROWSER'] == 'webkit':
+                  os.kill(int(os.environ['SERVER_PID']), signal.SIGTERM)
+                  for attempt in range(30):
+                      with socket.socket() as sock:
+                          sock.settimeout(0.2)
+                          if sock.connect_ex(('127.0.0.1', 8765)) != 0:
+                              break
+                      time.sleep(0.1)
+                  else:
+                      raise RuntimeError('Origin server still reachable')
+                  print('Origin server stopped; navigating without server', flush=True)
+                  response = page.goto(url, wait_until='domcontentloaded')
+                  assert response and response.ok, 'Cached navigation failed'
+                  assert response.from_service_worker, 'Navigation not served by service worker'
+              else:
+                  context.set_offline(True)
+                  page.reload(wait_until='domcontentloaded')
               expect(page.locator('#tracksGrid')).to_be_visible()
               expect(page.locator('#pyGrid')).not_to_be_empty()
               assert not errors, errors
