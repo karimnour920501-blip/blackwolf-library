@@ -68,6 +68,14 @@ jobs:
           print('Browser runtime, offline and commercial readiness: NOT VERIFIED by this gate')
           PY
 
+  python-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Python lab tests
+        run: python3 -m unittest discover -s python-examples -v
+
   browser-verify:
     needs: verify
     runs-on: ubuntu-24.04
